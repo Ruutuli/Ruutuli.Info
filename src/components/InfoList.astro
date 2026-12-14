@@ -1,0 +1,5 @@
+---
+import DecorativePanel from './DecorativePanel.astro'
+interface Props {items:string[][]}
+---
+{Astro.props.items.map(([title,body])=><DecorativePanel title={title} id={title.toLowerCase().replaceAll(' ','-')}><p>{body}</p></DecorativePanel>)}

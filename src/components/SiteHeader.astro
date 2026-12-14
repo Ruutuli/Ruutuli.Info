@@ -1,0 +1,12 @@
+---
+import {site} from '../config/site'
+import {assets} from '../config/assets'
+import DecorativeImage from './DecorativeImage.astro'
+---
+<header>
+<DecorativeImage src={assets.banner} alt={site.title} eager>
+<div class="logo"><i aria-hidden="true">✦ ♡</i><a href="/">{site.title}</a><i aria-hidden="true">♡ ✦</i></div>
+</DecorativeImage>
+<div class="corner"><DecorativeImage src={assets.corner}/></div>
+</header>
+

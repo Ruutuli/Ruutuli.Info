@@ -1,0 +1,14 @@
+---
+import {site} from '../config/site'
+import {assets} from '../config/assets'
+import WebsiteButton from './WebsiteButton.astro'
+import DecorativeImage from './DecorativeImage.astro'
+---
+<footer>
+<DecorativeImage src={assets.stamp}/>
+© {new Date().getFullYear()} {site.owner}
+<img width="24" height="24" alt="" src={assets.narutomaki||'/favicon.svg'}/>
+<a href="/credits/" aria-current={Astro.url.pathname.startsWith('/credits')?'page':undefined}>Credits</a>
+<DecorativeImage src={assets.blinkie}/>
+{assets.button&&<WebsiteButton src={assets.button} href="/" alt={site.title}/>}
+</footer>

@@ -1,0 +1,6 @@
+---
+import type {Link} from '../content/socials'
+interface Props extends Link {}
+const {url,label}=Astro.props
+---
+{url?<a class="link" href={url}><slot/>{label}</a>:<span>{label}</span>}

@@ -1,0 +1,9 @@
+---
+import type {Link} from '../content/socials'
+import {emptyLinks} from '../content/socials'
+import SocialLink from './SocialLink.astro'
+import DecorativePanel from './DecorativePanel.astro'
+interface Props {title:string,links:Link[]}
+const {title,links}=Astro.props
+---
+<DecorativePanel title={title}><div class="row">{links.length?links.map(link=><SocialLink {...link}/>):emptyLinks}</div></DecorativePanel>

@@ -1,0 +1,5 @@
+---
+import SectionHeading from './SectionHeading.astro'
+interface Props {title:string,id?:string}
+---
+<section id={Astro.props.id}><SectionHeading>{Astro.props.title}</SectionHeading><slot/></section>

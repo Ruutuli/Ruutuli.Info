@@ -1,0 +1,13 @@
+---
+import {profile} from '../content/profile'
+import {assets} from '../config/assets'
+import ImageFrame from './ImageFrame.astro'
+import DecorativeImage from './DecorativeImage.astro'
+---
+<aside>
+<ImageFrame src={assets.portrait} alt="Ruutuli"/>
+<h2>{profile.name}</h2>
+<strong>{profile.details}</strong>
+<p>{profile.roles}</p>
+<DecorativeImage src={assets.chibi}/>
+</aside>

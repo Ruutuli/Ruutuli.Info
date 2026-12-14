@@ -1,0 +1,12 @@
+---
+import type {Project} from '../content/projects'
+import {resolveImage} from '../config/assets'
+import DecorativeImage from './DecorativeImage.astro'
+import StatusLabel from './StatusLabel.astro'
+interface Props {project:Project}
+const {id,title,description,url,status,thumbnail}=Astro.props.project
+---
+<article id={id}>
+<div class="thumb"><DecorativeImage src={resolveImage(thumbnail)}><span aria-hidden="true">{title[0]}</span></DecorativeImage></div>
+<div><h3>{url?<a href={url}>{title} ↗</a>:title} {status&&<StatusLabel>{status}</StatusLabel>}</h3>{description}</div>
+</article>

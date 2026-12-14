@@ -1,0 +1,5 @@
+---
+import {pages} from '../config/navigation'
+---
+<nav aria-label="Main">{pages.slice(0,7).map(([slug,name])=>
+<a href={slug?'/'+slug+'/':'/'} aria-current={Astro.url.pathname.split('/')[1]===slug?'page':undefined}>{name}</a>)}</nav>
