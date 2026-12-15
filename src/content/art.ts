@@ -105,10 +105,10 @@ export const services:Service[]=[
  {id:'psd',title:'VTuber PSD cleanup',category:'vtuber',status:'open',
   description:'If your model is mostly cut, I can tidy up the PSD for Live2D. I’ll check the layer count to price it.',
   tables:[rates('PSD cleanup by layer count',[
-   ['Up to 40 layers',50],
-   ['41–80 layers',75],
-   ['81–150 layers',125],
-   ['151–250 layers',175],
+   ['Up to 40 layers',10],
+   ['41–80 layers',20],
+   ['81–150 layers',35],
+   ['151–250 layers',50],
    ['251+ layers','Custom quote']
   ],['Layer count','Price'])],
   includes:'Consistent layer and folder names, logical hierarchy, left and right labels, grouping for facial features, hair, body, clothes and accessories, line art above matching base colors, clipping mask checks and duplicate layer review.',
