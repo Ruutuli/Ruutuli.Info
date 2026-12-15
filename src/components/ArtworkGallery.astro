@@ -1,0 +1,139 @@
+---
+import {galleries,type GalleryKey} from '../content/gallery'
+const overviewKeys:GalleryKey[]=['illustrations','portraits','chibis','squibbles','bits','designs','refs','vtuber','emotes']
+const links=overviewKeys.filter(key=>galleries[key].items.length>0)
+---
+<section id="artwork" class="art-overview">
+ <h2>Art gallery</h2>
+ <p class="art-overview-lead">Browse angled previews beside each service below, or jump straight to a set of examples.</p>
+ <div class="art-overview-nav catalog-nav">
+  {links.map(key=><a href={'#gallery-'+key}>{galleries[key].title}</a>)}
+  <a href="#gallery-illustration-types">Illustration types</a>
+ </div>
+</section>
+
+<dialog class="art-view" aria-label="Artwork viewer">
+ <form method="dialog"><button aria-label="Close artwork">×</button></form>
+ <div class="art-stage">
+  <img alt="" hidden/>
+  <iframe title="VTuber showcase video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
+ </div>
+ <button type="button" id="play-gif" hidden>Play GIF</button>
+ <p class="art-caption" hidden></p>
+ <div class="art-controls">
+  <button type="button" aria-label="Previous artwork">←</button>
+  <span aria-live="polite"></span>
+  <button type="button" aria-label="Next artwork">→</button>
+ </div>
+</dialog>
+<script>
+type Panel=HTMLButtonElement
+const viewer=document.querySelector<HTMLDialogElement>('.art-view')!
+const image=viewer.querySelector('img')!
+const frame=viewer.querySelector('iframe')!
+const play=viewer.querySelector<HTMLButtonElement>('#play-gif')!
+const caption=viewer.querySelector<HTMLParagraphElement>('.art-caption')!
+const counter=viewer.querySelector('.art-controls span')!
+let panels:Panel[]=[]
+let current=0
+let group:Panel[]=[]
+
+function refresh(){
+ panels=Array.from(document.querySelectorAll<Panel>('.angled-panel'))
+}
+
+function groupFor(panel:Panel){
+ const gid=panel.dataset.gallery
+ return panels.filter(p=>p.dataset.gallery===gid)
+}
+
+function clearMedia(){
+ image.hidden=true
+ frame.hidden=true
+ frame.removeAttribute('src')
+ image.removeAttribute('src')
+ play.hidden=true
+}
+
+function show(index:number){
+ if(!group.length)return
+ current=(index+group.length)%group.length
+ const panel=group[current]
+ const format=panel.dataset.format||'image'
+ const full=panel.dataset.src||''
+ const preview=panel.dataset.preview||full
+ const alt=panel.dataset.alt||''
+ const text=panel.dataset.caption||alt
+ clearMedia()
+ if(format==='youtube'&&panel.dataset.youtube){
+  frame.hidden=false
+  frame.title=text
+  frame.src=`https://www.youtube.com/embed/${panel.dataset.youtube}?rel=0`
+ }else{
+  image.hidden=false
+  image.alt=alt
+  if(format==='gif'){
+   play.hidden=false
+   play.textContent='Play GIF'
+   image.src=preview
+  }else image.src=full
+ }
+ caption.hidden=!text
+ caption.textContent=text
+ counter.textContent=`${current+1} / ${group.length}`
+}
+
+function open(panel:Panel){
+ refresh()
+ group=groupFor(panel)
+ const index=group.indexOf(panel)
+ show(index<0?0:index)
+ viewer.showModal()
+ document.documentElement.style.overflow='hidden'
+}
+
+play.onclick=()=>{
+ const panel=group[current]
+ if(!panel||panel.dataset.format!=='gif')return
+ const playing=image.src===panel.dataset.src
+ image.src=playing?(panel.dataset.preview||panel.dataset.src!):panel.dataset.src!
+ play.textContent=playing?'Play GIF':'Stop GIF'
+}
+
+document.addEventListener('click',event=>{
+ const target=event.target as Element|null
+ const panel=target?.closest?.('.angled-panel') as Panel|null
+ if(!panel||!viewer.showModal)return
+ event.preventDefault()
+ open(panel)
+})
+
+viewer.querySelectorAll<HTMLButtonElement>('.art-controls button').forEach((button,i)=>{
+ button.addEventListener('click',()=>show(current+(i?1:-1)))
+})
+
+viewer.addEventListener('keydown',event=>{
+ if(event.key==='ArrowLeft')show(current-1)
+ if(event.key==='ArrowRight')show(current+1)
+})
+
+viewer.addEventListener('click',event=>{
+ if(event.target===viewer)viewer.close()
+})
+
+viewer.addEventListener('close',()=>{
+ clearMedia()
+ document.documentElement.style.overflow=''
+})
+
+document.querySelectorAll('.angled-gallery').forEach(gallery=>{
+ const track=gallery.querySelector<HTMLElement>('.angled-track')
+ if(!track)return
+ gallery.querySelectorAll<HTMLButtonElement>('.angled-nav').forEach(button=>{
+  button.addEventListener('click',()=>{
+   const dir=Number(button.dataset.dir||1)
+   track.scrollBy({left:dir*Math.min(track.clientWidth*0.72,280),behavior:'smooth'})
+  })
+ })
+})
+</script>

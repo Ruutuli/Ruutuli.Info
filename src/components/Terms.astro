@@ -1,0 +1,56 @@
+---
+import {terms} from '../content/terms'
+import SectionHeading from './SectionHeading.astro'
+import '../styles/stationery.css'
+import '../styles/profile.css'
+import '../styles/terms.css'
+
+type Item = {n: number, text: string}
+type Group = {heading: string, items: readonly Item[]}
+type Section = {
+ id: string
+ title: string
+ items?: readonly Item[]
+ groups?: readonly Group[]
+ paragraphs?: readonly string[]
+}
+const sections = terms.sections as readonly Section[]
+---
+<div class="terms stationery notebook" id="terms">
+ <div class="paper-note clouds">
+  <h2 class="sticker">{terms.title}</h2>
+  <p>{terms.intro[0]}</p>
+  <p class="updated">Last update · {terms.updated}</p>
+ </div>
+ <p>{terms.intro[1]}</p>
+ <nav aria-label="Terms sections">
+  <ul class="toc">
+   {sections.map(section=><li><a href={'#'+section.id}>{section.title}</a></li>)}
+  </ul>
+ </nav>
+ {sections.map(section=>{
+  return <section class="clause" id={section.id}>
+   <SectionHeading>{section.title}</SectionHeading>
+   {section.paragraphs?.map(text=><p>{text}</p>)}
+   {section.items && (
+    <ol start={section.items[0].n}>
+     {section.items.map(item=><li value={item.n}>{item.text}</li>)}
+    </ol>
+   )}
+   {section.groups?.map(group=>(
+    <div class="group">
+     <h3>{group.heading}</h3>
+     <ol start={group.items[0].n}>
+      {group.items.map(item=><li value={item.n}>{item.text}</li>)}
+     </ol>
+    </div>
+   ))}
+  </section>
+ })}
+ <p class="close">By commissioning the Seller, you agree to these terms.</p>
+ <div class="jump">
+  <a href="/art/#information">Back to commissions</a>
+  <a href="/commission/">Request form</a>
+  <a href="#terms">Back to top ↑</a>
+ </div>
+</div>

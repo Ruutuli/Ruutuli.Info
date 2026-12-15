@@ -1,0 +1,648 @@
+---
+import {commissions,categories,openServices,statuses,type Category} from '../content/art'
+import '../styles/stationery.css'
+import '../styles/commissions.css'
+
+const available=openServices()
+const byCategory=(Object.keys(categories) as Category[]).map(key=>({
+ key,
+ label:categories[key],
+ items:available.filter(item=>item.category===key)
+})).filter(group=>group.items.length)
+const catalog=available.map(item=>({
+ id:item.id,
+ title:item.title,
+ category:item.category,
+ status:statuses[item.status],
+ description:item.description??''
+}))
+---
+<div class="commissions stationery request-page" id="commission-request">
+ <div class="studio clouds">
+  <h2 class="sticker">{commissions.requestTitle}</h2>
+  <p>{commissions.requestIntro}</p>
+  <p class="request-contact">Drafts go to <a href={`mailto:${commissions.email}`}>{commissions.email}</a>. Browse <a href="/art/#prices">services &amp; prices</a> or the <a href="/terms/">Terms of Service</a> first if you haven’t yet.</p>
+ </div>
+
+ <div class="catalog-nav request-jump">
+  <a href="#contact">Contact</a>
+  <a href="#service-pick">Service</a>
+  <a href="#project-details">Details</a>
+  <a href="/art/">Art &amp; prices</a>
+  <a href="/terms/">Terms</a>
+ </div>
+
+ <form class="commission-form" id="commission-form" data-email={commissions.email} data-catalog={JSON.stringify(catalog)} novalidate>
+  <p class="form-status form-error" id="commission-form-errors" role="alert" hidden></p>
+
+  <fieldset class="form-block" id="contact">
+   <legend>How can I reach you?</legend>
+   <div class="field-grid">
+    <div class="field">
+     <label for="commission-name">Name</label>
+     <input id="commission-name" name="name" type="text" autocomplete="nickname" required maxlength="80" placeholder="What should I call you?"/>
+    </div>
+    <div class="field">
+     <label for="commission-email">Your email</label>
+     <input id="commission-email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="so I can reply" inputmode="email"/>
+    </div>
+    <div class="field">
+     <label for="commission-discord">Discord or other contact <span class="optional">optional</span></label>
+     <input id="commission-discord" name="discord" type="text" maxlength="80" placeholder="username or preferred contact"/>
+    </div>
+   </div>
+  </fieldset>
+
+  <fieldset class="form-block" id="service-pick">
+   <legend>What are you requesting?</legend>
+   <p class="field-hint" id="category-hint">Choose a category. The questions below will change to match.</p>
+   <div class="choice-row" role="radiogroup" aria-label="Service category" id="category-choices">
+    {byCategory.map(group=>(
+     <label class="choice">
+      <input type="radio" name="category" value={group.key} required/>
+      <span>{group.label}</span>
+     </label>
+    ))}
+    <label class="choice">
+     <input type="radio" name="category" value="other" required/>
+     <span>Something else</span>
+    </label>
+   </div>
+
+   <div class="field" id="service-field" hidden>
+    <label for="commission-service">Service</label>
+    <select id="commission-service" name="service" required disabled>
+     <option value="">Choose a service</option>
+     {byCategory.map(group=>(
+      <optgroup label={group.label} data-category={group.key}>
+       {group.items.map(item=><option value={item.id} data-category={item.category}>{item.title} · {statuses[item.status]}</option>)}
+      </optgroup>
+     ))}
+     <option value="other" data-category="other">Something else / not sure</option>
+    </select>
+    <p class="service-blurb" id="service-blurb" hidden></p>
+   </div>
+  </fieldset>
+
+  <div id="project-details" class="details-stage" hidden>
+   <fieldset class="form-block panel" data-panel="illustrations" hidden>
+    <legend>Illustration details</legend>
+    <div class="field-grid">
+     <div class="field">
+      <label for="ill-subject">Subject</label>
+      <select id="ill-subject" name="ill_subject" data-required="true">
+       <option value="">Choose one</option>
+       <option>Original character</option>
+       <option>Fandom / fan character</option>
+       <option>Persona / self</option>
+       <option>Multiple / other</option>
+      </select>
+     </div>
+     <div class="field" data-for-service="illustrations">
+      <label for="ill-framing">Framing</label>
+      <select id="ill-framing" name="ill_framing" data-required="true">
+       <option value="">Choose one</option>
+       <option>Chibi</option>
+       <option>Headshot</option>
+       <option>Bust</option>
+       <option>Full body</option>
+       <option>Not sure yet</option>
+      </select>
+     </div>
+     <div class="field" data-for-service="illustrations">
+      <label for="ill-finish">Finish level</label>
+      <select id="ill-finish" name="ill_finish" data-required="true">
+       <option value="">Choose one</option>
+       <option>Sketch</option>
+       <option>Lines</option>
+       <option>Flats</option>
+       <option>Full color</option>
+       <option>Not sure yet</option>
+      </select>
+     </div>
+     <div class="field">
+      <label for="ill-count">How many characters?</label>
+      <input id="ill-count" name="ill_count" type="text" maxlength="40" data-required="true" placeholder="e.g. 1, or 2 interacting"/>
+     </div>
+    </div>
+    <div class="field">
+     <label for="ill-pose">Pose, expression &amp; outfit</label>
+     <textarea id="ill-pose" name="ill_pose" rows="4" maxlength="1500" data-required="true" placeholder="Pose, expression, outfit, props, background needs, and anything that must be included."></textarea>
+    </div>
+    <div class="field">
+     <label for="ill-style">Style notes <span class="optional">optional</span></label>
+     <textarea id="ill-style" name="ill_style" rows="3" maxlength="1000" placeholder="Soft, sharp, chibi, painterly, match a past piece, etc."></textarea>
+    </div>
+    <div class="field">
+     <label for="ill-refs">Reference links</label>
+     <textarea id="ill-refs" name="ill_refs" rows="3" maxlength="2000" data-required="true" placeholder="Link your character sheets, pose refs or style examples, one per line."></textarea>
+    </div>
+   </fieldset>
+
+   <fieldset class="form-block panel" data-panel="designs" hidden>
+    <legend>Character design details</legend>
+    <div class="field">
+     <label for="design-vibe">Personality &amp; vibe</label>
+     <textarea id="design-vibe" name="design_vibe" rows="3" maxlength="1200" data-required="true" placeholder="What’s your character like? What do they do?"></textarea>
+    </div>
+    <div class="field-grid">
+     <div class="field">
+      <label for="design-include">Must include</label>
+      <textarea id="design-include" name="design_include" rows="3" maxlength="1000" data-required="true" placeholder="Species traits, colors, motifs, clothing must-haves"></textarea>
+     </div>
+     <div class="field">
+      <label for="design-avoid">Must avoid <span class="optional">optional</span></label>
+      <textarea id="design-avoid" name="design_avoid" rows="3" maxlength="1000" placeholder="Things you don’t want in the design"></textarea>
+     </div>
+    </div>
+    <div class="field-grid">
+     <div class="field">
+      <label for="design-palette">Palette preferences <span class="optional">optional</span></label>
+      <input id="design-palette" name="design_palette" type="text" maxlength="160" placeholder="Favorite colors or “surprise me”"/>
+     </div>
+     <div class="field">
+      <label for="design-extras">Extra outfits / hair <span class="optional">optional</span></label>
+      <input id="design-extras" name="design_extras" type="text" maxlength="160" placeholder="e.g. one alt outfit, bangs up"/>
+     </div>
+    </div>
+    <div class="field">
+     <label for="design-refs">Mood &amp; reference links</label>
+     <textarea id="design-refs" name="design_refs" rows="3" maxlength="2000" data-required="true" placeholder="One link per line"></textarea>
+    </div>
+   </fieldset>
+
+   <fieldset class="form-block panel" data-panel="specialty" hidden>
+    <legend>Specialty art details</legend>
+    <div class="field" data-for-service="scuffies" hidden>
+     <label for="scuff-package">Scuffie package</label>
+     <select id="scuff-package" name="scuff_package" data-required="true">
+      <option value="">Choose one</option>
+      <option>Model art only</option>
+      <option>Model art and basic rigging</option>
+      <option>Not sure yet</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="spec-character">Character &amp; expression</label>
+     <textarea id="spec-character" name="spec_character" rows="4" maxlength="1500" data-required="true" placeholder="Who am I drawing? What face should they be making?"></textarea>
+    </div>
+    <div class="field">
+     <label for="spec-notes">Extra notes <span class="optional">optional</span></label>
+     <textarea id="spec-notes" name="spec_notes" rows="3" maxlength="1000" placeholder="Must-include details, silly requests, sizing needs"></textarea>
+    </div>
+    <div class="field">
+     <label for="spec-refs">Reference links</label>
+     <textarea id="spec-refs" name="spec_refs" rows="3" maxlength="2000" data-required="true" placeholder="One link per line"></textarea>
+    </div>
+   </fieldset>
+
+   <fieldset class="form-block panel" data-panel="vtuber" hidden>
+    <legend>VTuber service details</legend>
+    <div class="field-grid">
+     <div class="field">
+      <label for="vt-body">Body type</label>
+      <select id="vt-body" name="vt_body" data-required="true">
+       <option value="">Choose one</option>
+       <option>Chibi</option>
+       <option>Half body</option>
+       <option>Full body</option>
+       <option>Not sure yet</option>
+      </select>
+     </div>
+     <div class="field" data-for-service="rigging">
+      <label for="vt-tier">Rigging tier preference</label>
+      <select id="vt-tier" name="vt_tier" data-required="true">
+       <option value="">Choose one</option>
+       <option>Simple</option>
+       <option>Complex</option>
+       <option>Need a recommendation</option>
+      </select>
+     </div>
+     <div class="field" data-for-service="model-art">
+      <label for="vt-addons">Add-ons of interest <span class="optional">optional</span></label>
+      <input id="vt-addons" name="vt_addons" type="text" maxlength="200" placeholder="Props, extra outfit, expressions…"/>
+     </div>
+    </div>
+    <div class="field" data-for-service="psd,complex-psd,cutting,complex-cutting,rigging">
+     <label for="vt-files">Source files</label>
+     <select id="vt-files" name="vt_files" data-required="true">
+      <option value="">Choose one</option>
+      <option>I already have a layered PSD ready to share after acceptance</option>
+      <option>I have art, but it may need cleanup or cutting</option>
+      <option>I need model art first</option>
+      <option>I’m not sure yet</option>
+     </select>
+    </div>
+    <div class="field" data-for-service="psd,complex-psd,cutting,complex-cutting">
+     <label class="agree tight">
+      <input type="checkbox" name="vt_rights" value="yes" data-required="true"/>
+      <span>I own this artwork or have the original artist’s written permission to modify it.</span>
+     </label>
+    </div>
+    <div class="field">
+     <label for="vt-goals">Goals &amp; must-have features</label>
+     <textarea id="vt-goals" name="vt_goals" rows="4" maxlength="1500" data-required="true" placeholder="How should your model move? Mention any expressions, tracking needs or PSD issues."></textarea>
+    </div>
+    <div class="field">
+     <label for="vt-refs">Character / file references</label>
+     <textarea id="vt-refs" name="vt_refs" rows="3" maxlength="2000" data-required="true" placeholder="Design refs, examples, or links to previews. Don’t send tokens or passwords."></textarea>
+    </div>
+   </fieldset>
+
+   <fieldset class="form-block panel" data-panel="emotes" hidden>
+    <legend>Emote details</legend>
+    <div class="field-grid">
+     <div class="field">
+      <label for="emote-qty">Quantity interest</label>
+      <select id="emote-qty" name="emote_qty" data-required="true">
+       <option value="">Choose one</option>
+       <option>1</option>
+       <option>3</option>
+       <option>6</option>
+       <option>Other / custom set</option>
+      </select>
+     </div>
+     <div class="field">
+      <label for="emote-platform">Platforms</label>
+      <input id="emote-platform" name="emote_platform" type="text" maxlength="120" data-required="true" placeholder="Twitch, Discord, YouTube…"/>
+     </div>
+    </div>
+    <div class="field">
+     <label for="emote-list">Expressions / emote list</label>
+     <textarea id="emote-list" name="emote_list" rows="4" maxlength="1500" data-required="true" placeholder="List each emote idea (happy, cry, pout, hype…)."></textarea>
+    </div>
+    <div class="field">
+     <label for="emote-refs">Character references</label>
+     <textarea id="emote-refs" name="emote_refs" rows="3" maxlength="2000" data-required="true" placeholder="One link per line"></textarea>
+    </div>
+   </fieldset>
+
+   <fieldset class="form-block panel" data-panel="discord" hidden>
+    <legend>Discord project details</legend>
+    <div class="field-grid">
+     <div class="field">
+      <label for="dc-size">Approx. member count</label>
+      <input id="dc-size" name="dc_size" type="text" maxlength="40" data-required="true" placeholder="e.g. ~40, ~200, brand new"/>
+     </div>
+     <div class="field">
+      <label for="dc-role">Your role</label>
+      <select id="dc-role" name="dc_role" data-required="true">
+       <option value="">Choose one</option>
+       <option>Server owner</option>
+       <option>Admin with owner approval</option>
+       <option>Staff (I’ll need owner involvement)</option>
+       <option>Other</option>
+      </select>
+     </div>
+     <div class="field" data-for-service="setup">
+      <label for="dc-package">Setup interest</label>
+      <select id="dc-package" name="dc_package" data-required="true">
+       <option value="">Choose one</option>
+       <option>Basic</option>
+       <option>Advanced community setup</option>
+       <option>Need a recommendation</option>
+      </select>
+     </div>
+    </div>
+    <div class="field">
+     <label for="dc-goals">Goals</label>
+     <textarea id="dc-goals" name="dc_goals" rows="4" maxlength="1500" data-required="true" placeholder="What should the server or bot help people do? How do you handle new members or moderation now?"></textarea>
+    </div>
+    <div class="field" data-for-service="bot">
+     <label for="dc-features">Up to three features for the bot</label>
+     <textarea id="dc-features" name="dc_features" rows="4" maxlength="1200" data-required="true" placeholder="Keep it small and specific. Example: welcome roles, info command, announcement helper."></textarea>
+    </div>
+    <div class="field" data-for-service="bot">
+     <label for="dc-hosting">Hosting preference</label>
+     <select id="dc-hosting" name="dc_hosting" data-required="true">
+      <option value="">Choose one</option>
+      <option>I’ll host it</option>
+      <option>Need hosting advice</option>
+      <option>Not sure yet</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="dc-notes">Current setup &amp; constraints <span class="optional">optional</span></label>
+     <textarea id="dc-notes" name="dc_notes" rows="3" maxlength="1200" placeholder="Which bots do you use? What’s giving you trouble? Which channels should stay? Never paste tokens, passwords or invite secrets here."></textarea>
+    </div>
+    <label class="agree tight">
+     <input type="checkbox" name="dc_secrets" value="yes" data-required="true"/>
+     <span>I won’t send bot tokens, passwords, API keys or private invites in this request.</span>
+    </label>
+   </fieldset>
+
+   <fieldset class="form-block panel" data-panel="other" hidden>
+    <legend>Tell me about the project</legend>
+    <div class="field">
+     <label for="other-summary">What do you need?</label>
+     <textarea id="other-summary" name="other_summary" rows="5" maxlength="2000" data-required="true" placeholder="What would you like me to make? Are there any requirements I should know about?"></textarea>
+    </div>
+    <div class="field">
+     <label for="other-refs">Links <span class="optional">optional</span></label>
+     <textarea id="other-refs" name="other_refs" rows="3" maxlength="2000" placeholder="One link per line"></textarea>
+    </div>
+   </fieldset>
+
+   <fieldset class="form-block" id="shared-details">
+    <legend>Timing &amp; extras</legend>
+    <div class="field-grid">
+     <div class="field">
+      <label for="commission-timing">Timing needs</label>
+      <select id="commission-timing" name="timing" required>
+       <option value="">Choose one</option>
+       <option>Flexible</option>
+       <option>Prefer within a month</option>
+       <option>Prefer within two months</option>
+       <option>I have a hard date (explain below)</option>
+      </select>
+     </div>
+     <div class="field">
+      <label for="commission-budget">Budget notes <span class="optional">optional</span></label>
+      <input id="commission-budget" name="budget" type="text" maxlength="120" placeholder="Starting-price range is fine"/>
+     </div>
+    </div>
+    <div class="field">
+     <label for="commission-extra">Anything else? <span class="optional">optional</span></label>
+     <textarea id="commission-extra" name="extra" rows="3" maxlength="1200" placeholder="Deadlines, usage plans, questions, or context I should know."></textarea>
+    </div>
+   </fieldset>
+  </div>
+
+  <fieldset class="form-block">
+   <legend>Before you send</legend>
+   <label class="agree">
+    <input type="checkbox" name="terms" value="yes" required/>
+    <span>I have read the <a href="/terms/">Terms of Service</a> and understand requests are reviewed before acceptance. Payment and proposals go through VGen if accepted.</span>
+   </label>
+   <p class="form-status" id="commission-form-status" role="status" aria-live="polite" hidden></p>
+   <div class="form-actions">
+    <button type="submit" class="request" id="commission-submit" disabled>Open email draft</button>
+    <button type="button" class="ghost-btn" id="commission-clear">Clear draft</button>
+    <a class="mail-direct" href={`mailto:${commissions.email}?subject=${encodeURIComponent('Commission inquiry')}`}>Email {commissions.email} directly</a>
+   </div>
+   <p class="field-hint">Your answers are saved in this browser until you clear them or send a draft.</p>
+  </fieldset>
+ </form>
+</div>
+
+<script>
+ const form=document.getElementById('commission-form')
+ const errors=document.getElementById('commission-form-errors')
+ const status=document.getElementById('commission-form-status')
+ const service=document.getElementById('commission-service')
+ const serviceField=document.getElementById('service-field')
+ const serviceBlurb=document.getElementById('service-blurb')
+ const details=document.getElementById('project-details')
+ const shared=document.getElementById('shared-details')
+ const submit=document.getElementById('commission-submit')
+ const clearBtn=document.getElementById('commission-clear')
+ const storageKey='ruutuli-commission-draft-v1'
+
+ if(form instanceof HTMLFormElement&&service instanceof HTMLSelectElement&&details&&serviceField&&submit instanceof HTMLButtonElement){
+  const inbox=form.dataset.email||''
+  const catalog=JSON.parse(form.dataset.catalog||'[]')
+  const panels=[...details.querySelectorAll('.panel')]
+
+  const showMessage=(el,text,kind='status')=>{
+   if(!el)return
+   el.hidden=!text
+   el.textContent=text
+   el.classList.toggle('form-error',kind==='error'&&!!text)
+  }
+
+  const setEnabled=(root,on,clear)=>{
+   root.querySelectorAll('input,select,textarea').forEach(field=>{
+    if(!on){
+     if(clear){
+      if(field.type==='checkbox'||field.type==='radio')field.checked=false
+      else if(field!==service)field.value=''
+     }
+     field.required=false
+     field.disabled=true
+     return
+    }
+    if(field.closest('[data-for-service]')?.hasAttribute('hidden'))return
+    field.disabled=false
+    const needs=field.hasAttribute('data-required')||field.getAttribute('name')==='timing'||field.hasAttribute('required')
+    field.required=needs&&!root.hidden&&!field.closest('[hidden]')
+   })
+  }
+
+  const syncServiceOptions=(category)=>{
+   ;[...service.querySelectorAll('optgroup')].forEach(group=>{
+    const match=group.dataset.category===category
+    group.disabled=!match
+    group.hidden=!match
+   })
+   ;[...service.options].forEach(option=>{
+    if(!option.value)return
+    if(option.value==='other'){
+     option.hidden=category!=='other'
+     option.disabled=category!=='other'
+     return
+    }
+    const match=option.dataset.category===category
+    option.hidden=!match
+    option.disabled=!match
+   })
+   if(![...service.options].some(option=>!option.disabled&&option.value===service.value))service.value=''
+  }
+
+  const syncServiceSpecific=(serviceId)=>{
+   details.querySelectorAll('[data-for-service]').forEach(block=>{
+    const allowed=block.dataset.forService.split(',').map(value=>value.trim())
+    const on=!!serviceId&&allowed.includes(serviceId)
+    block.hidden=!on
+    block.querySelectorAll('input,select,textarea').forEach(field=>{
+     field.disabled=!on
+     field.required=on&&field.hasAttribute('data-required')
+     if(!on){
+      if(field.type==='checkbox')field.checked=false
+      else field.value=''
+     }
+    })
+   })
+  }
+
+  const syncPanels=()=>{
+   const category=String(new FormData(form).get('category')||'')
+   const serviceId=service.value
+   const ready=!!category
+   const open=ready&&!!serviceId
+   serviceField.hidden=!ready
+   service.disabled=!ready
+   service.required=ready
+   details.hidden=!open
+   submit.disabled=!open
+
+   if(ready)syncServiceOptions(category)
+   else{
+    service.value=''
+    service.disabled=true
+   }
+
+   panels.forEach(panel=>{
+    const on=open&&panel.dataset.panel===category
+    panel.hidden=!on
+    setEnabled(panel,on,true)
+   })
+   if(shared)setEnabled(shared,open,false)
+   if(open)syncServiceSpecific(serviceId)
+
+   const info=catalog.find(item=>item.id===serviceId)
+   if(serviceBlurb){
+    const text=info?.description||(serviceId==='other'?"Tell me what you need in the details section. I'll help figure out whether it fits.":'')
+    serviceBlurb.hidden=!text
+    serviceBlurb.textContent=text
+   }
+  }
+
+  const gatherLines=()=>{
+   const data=new FormData(form)
+   const labelFor=(name)=>{
+    const field=form.elements.namedItem(name)
+    if(field instanceof RadioNodeList){
+     const first=field[0]
+     if(first instanceof HTMLElement){
+      const wrap=first.closest('label,.field,.agree')
+      const text=wrap?.querySelector('span,legend,label')?.textContent||name
+      return text.replace(/\s+/g,' ').replace(/optional/gi,'').trim()
+     }
+    }
+    if(field instanceof HTMLElement){
+     const label=field.id?form.querySelector(`label[for="${field.id}"]`):null
+     if(label)return label.textContent.replace(/\s+/g,' ').replace(/optional/gi,'').trim()
+    }
+    return name
+   }
+   const lines=[]
+   const push=(label,value)=>{
+    const text=String(value||'').trim()
+    if(text)lines.push(`${label}: ${text}`)
+   }
+   push('Name',data.get('name'))
+   push('Reply email',data.get('email'))
+   push('Other contact',data.get('discord'))
+   const category=String(data.get('category')||'')
+   const categoryLabel=category==='other'?'Something else':(form.querySelector(`input[name="category"][value="${category}"]`)?.parentElement?.textContent||category).trim()
+   push('Category',categoryLabel)
+   const serviceLabel=service.selectedOptions[0]?.text||String(data.get('service')||'')
+   push('Service',serviceLabel)
+   lines.push('')
+   const activePanel=panels.find(panel=>!panel.hidden)
+   if(activePanel){
+    lines.push(activePanel.querySelector('legend')?.textContent||'Details')
+    activePanel.querySelectorAll('input,select,textarea').forEach(field=>{
+     if(field.disabled||field.closest('[hidden]')||!field.name)return
+     if(field.type==='checkbox'){
+      if(field.checked)lines.push(`${labelFor(field.name)}: yes`)
+      return
+     }
+     push(labelFor(field.name),field.value)
+    })
+    lines.push('')
+   }
+   push('Timing needs',data.get('timing'))
+   push('Budget notes',data.get('budget'))
+   push('Anything else',data.get('extra'))
+   lines.push('Agreed to Terms of Service: yes')
+   return {lines,serviceLabel}
+  }
+
+  const saveDraft=()=>{
+   const data=Object.fromEntries(new FormData(form).entries())
+   sessionStorage.setItem(storageKey,JSON.stringify({...data,category:String(data.category||''),service:service.value}))
+  }
+
+  const restoreDraft=()=>{
+   try{
+    const raw=sessionStorage.getItem(storageKey)
+    if(!raw)return
+    const data=JSON.parse(raw)
+    if(data.category){
+     const radio=form.querySelector(`input[name="category"][value="${data.category}"]`)
+     if(radio)radio.checked=true
+    }
+    syncPanels()
+    if(data.service&&[...service.options].some(option=>option.value===data.service&&!option.disabled)){
+     service.value=data.service
+     syncPanels()
+    }
+    Object.entries(data).forEach(([name,value])=>{
+     if(name==='category'||name==='service')return
+     const field=form.elements.namedItem(name)
+     if(field instanceof HTMLInputElement){
+      if(field.type==='checkbox')field.checked=value==='yes'||value==='on'||value==='true'
+      else if(field.type!=='radio')field.value=value
+     }else if(field instanceof HTMLSelectElement||field instanceof HTMLTextAreaElement){
+      field.value=value
+     }
+    })
+    syncPanels()
+   }catch{}
+  }
+
+  const params=new URLSearchParams(location.search)
+  const picked=params.get('service')
+  if(picked){
+   const match=catalog.find(item=>item.id===picked)
+   if(match){
+    const radio=form.querySelector(`input[name="category"][value="${match.category}"]`)
+    if(radio)radio.checked=true
+    syncPanels()
+    service.value=match.id
+   }else if(picked==='other'){
+    const radio=form.querySelector('input[name="category"][value="other"]')
+    if(radio)radio.checked=true
+    syncPanels()
+    service.value='other'
+   }
+  }else restoreDraft()
+  syncPanels()
+
+  form.addEventListener('change',event=>{
+   const target=event.target
+   if(target instanceof HTMLInputElement&&target.name==='category'){
+    service.value=''
+    syncPanels()
+   }else if(target===service)syncPanels()
+   else syncServiceSpecific(service.value)
+   saveDraft()
+  })
+  form.addEventListener('input',()=>saveDraft())
+
+  clearBtn?.addEventListener('click',()=>{
+   sessionStorage.removeItem(storageKey)
+   form.reset()
+   syncPanels()
+   showMessage(status,'Draft cleared.')
+   showMessage(errors,'')
+  })
+
+  form.addEventListener('submit',event=>{
+   event.preventDefault()
+   showMessage(status,'')
+   showMessage(errors,'')
+   syncPanels()
+   if(!form.reportValidity()){
+    const invalid=form.querySelector(':invalid')
+    showMessage(errors,'Please finish the highlighted fields for this service.','error')
+    invalid?.focus()
+    return
+   }
+   if(!inbox){
+    showMessage(errors,'Commission email is missing. Please use the direct email link.','error')
+    return
+   }
+   const packed=gatherLines()
+   const subject=`Commission request · ${packed.serviceLabel}`
+   const href=`mailto:${inbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(packed.lines.join('\n'))}`
+   if(href.length>1800){
+    showMessage(errors,'Your message is too long for an email draft. Shorten a few answers or email me directly with links attached separately.','error')
+    return
+   }
+   location.href=href
+   showMessage(status,'Opening your email app with a draft. If nothing opens, use the direct email link below.')
+  })
+ }
+</script>

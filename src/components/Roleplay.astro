@@ -1,0 +1,81 @@
+---
+import {intro,availability,quick,compatibility,topics,mature,characters,artwork,etiquette,communication,gettingStarted,legend,adultNotice} from '../content/roleplay'
+import {websites} from '../config/site'
+import PreferenceChart from './PreferenceChart.astro'
+import SectionHeading from './SectionHeading.astro'
+import ProfileList from './ProfileList.astro'
+import '../styles/stationery.css'
+import '../styles/profile.css'
+import '../styles/roleplay.css'
+const groups=[
+ {title:'Writing & story preferences',items:[...topics,mature]},
+ {title:'Permissions & boundaries',items:[characters,artwork,etiquette,communication]}
+]
+---
+<div class="stationery notebook rp" id="rp">
+ <div class="paper-note clouds">
+  <h2 class="sticker">Roleplay & OC Interactions</h2>
+  <p>{intro[0]}</p>
+ </div>
+ <div class="jump">
+  <a href="#index">Topic index</a>
+  <a href="#oc-permissions">OC permissions</a>
+  <a href="#art-permissions">Art permissions</a>
+  <a href="#boundaries">Boundaries</a>
+  <a href="#start">Get started</a>
+ </div>
+ <section id="quick">
+  <SectionHeading>RP at a glance</SectionHeading>
+  <dl class="rp-facts">{quick.map(([label,text])=><div><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+  <p>{availability}</p>
+  <p class="notice">{adultNotice}</p>
+ </section>
+ <section>
+  <SectionHeading>Are we a good fit?</SectionHeading>
+  <ProfileList items={compatibility}/>
+ </section>
+ <section id="index">
+  {groups.map((group,i)=>
+   <div class="rp-group">
+    <SectionHeading>{group.title}</SectionHeading>
+    {i===0&&<details>
+     <summary>What I’m here for</summary>
+     <div class="rp-body">{intro.slice(1).map(line=><p>{line}</p>)}</div>
+    </details>}
+    {group.items.map(topic=>
+     <details>
+      <summary>{topic.title}</summary>
+      <div class="rp-body" id={topic.id}>
+       {topic===mature&&<p class="notice"><strong>Content notice · Adult fiction</strong><br/>{adultNotice}</p>}
+       {topic.text.map(line=><p>{line}</p>)}
+       {topic===characters&&<PreferenceChart chart={legend}/>}
+       {topic===artwork&&<a href="#oc-permissions">Permission key & character limits ↑</a>}
+       {topic.points&&<ProfileList items={topic.points}/>}
+       {topic.charts?.map(chart=><PreferenceChart {chart}/>)}
+       {topic.note&&<p class="notice">{topic.note}</p>}
+      </div>
+     </details>
+    )}
+   </div>
+  )}
+ </section>
+ <section id="start">
+  <SectionHeading>My characters</SectionHeading>
+  <p>{gettingStarted.characters}</p>
+  <a href={websites.oc}>Browse Ruupedia ↗</a>
+  {gettingStarted.ships.length>0&&(
+   <div class="rp-ships">
+    <h3>My yume ships <small>Canon × OC</small></h3>
+    <ul>
+     {gettingStarted.ships.map(([canon,oc]:[string,string])=>
+      <li>{canon} <span>×</span> {oc}</li>
+     )}
+    </ul>
+   </div>
+  )}
+  <h3>Want to write together?</h3>
+  <p>{gettingStarted.contact}</p>
+  <p>{gettingStarted.ideas}</p>
+  <div class="jump"><a href="/links/">Where to find me</a><a href="#rp">Back to top ↑</a></div>
+ </section>
+</div>

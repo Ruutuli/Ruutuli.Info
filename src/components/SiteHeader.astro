@@ -1,12 +1,10 @@
 ---
+import SiteLogo from './SiteLogo.astro'
 import {site} from '../config/site'
-import {assets} from '../config/assets'
-import DecorativeImage from './DecorativeImage.astro'
 ---
 <header>
-<DecorativeImage src={assets.banner} alt={site.title} eager>
-<div class="logo"><i aria-hidden="true">✦ ♡</i><a href="/">{site.title}</a><i aria-hidden="true">♡ ✦</i></div>
-</DecorativeImage>
-<div class="corner"><DecorativeImage src={assets.corner}/></div>
+<a href="/"><SiteLogo/>{site.title}</a>
+<div class="ribbon" aria-hidden="true">✦ <i class="bow"></i> ✦</div>
+<div class="controls" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 

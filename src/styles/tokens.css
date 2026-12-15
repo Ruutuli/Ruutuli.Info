@@ -1,14 +1,30 @@
-:root {
- --cream:#fff9ef;
- --pink:#f3b9c4;
- --berry:#d98298;
- --blue:#b9d1df;
- --yellow:#f5dea4;
- --ink:#79564d;
- --sage:#b9c5a4;
- --rose:#a54561;
- --line:#e8c6b8;
- --paper:#fffef9;
- --radius:18px;
- --display:Chewy,cursive;
+:root{
+ --cloud:#CDDDE0;
+ --petal:#FCCBCB;
+ --fog:#EDDBDC;
+ --blush:#F1B3B8;
+ --bloom:#F49399;
+ --white:#FFFAFA;
+ --soft:#FFF4F5;
+ --ink:#50343D;
+ --muted:#87666F;
+ --rose:#A64E68;
+ --wine:#793149;
+ --pink:color-mix(in srgb,var(--petal) 46%,var(--white));
+ --blue:color-mix(in srgb,var(--cloud) 65%,var(--white));
+ --mint:#bdece1;
+ --teal:#235c5a;
+ --lilac:#e7d8ff;
+ --plum:#634083;
+ --sky:#cae8fa;
+ --ocean:#31587a;
+ --pink-tab:#ffc2d7;
+ --berry:#873356;
+ --line:1px solid var(--blush);
+ --radius:clamp(15px,2vw,24px);
+ --gap:clamp(6px,1.25dvh,13px);
+ --display:"Fredoka",ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+ --body:"Nunito","Trebuchet MS",system-ui,sans-serif;
+ --lift:0 3px 0 var(--fog);
+ --icon:1.28em;
 }

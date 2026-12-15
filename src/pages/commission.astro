@@ -1,0 +1,11 @@
+---
+import SiteShell from '../layouts/SiteShell.astro'
+import CommissionForm from '../components/CommissionForm.astro'
+import {commissions} from '../content/art'
+---
+<SiteShell
+ name={commissions.requestTitle}
+ description="Request an illustration, character design, VTuber, emote or Discord commission from Ruutuli. Adaptive form with service-specific details."
+>
+ <CommissionForm/>
+</SiteShell>

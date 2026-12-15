@@ -1,0 +1,27 @@
+---
+import {assets} from '../config/assets'
+import {site} from '../config/site'
+import {profile} from '../content/profile'
+import FavoritesTicker from './FavoritesTicker.astro'
+---
+<section class="intro clouds">
+ <div class="maki" aria-hidden="true">{assets.chibi?<img src={assets.chibi} width="500" height="500" alt=""/>:<i class="swirl"></i>}</div>
+ <div>
+  <h2>{site.welcome}</h2>
+  <p>{profile.intro}</p>
+  <div class="flourish" aria-hidden="true">✦</div>
+ </div>
+ <span class="branch" aria-hidden="true">✿<small>✿</small></span>
+</section>
+<div class="strip"><span>◇ #ruutuli　 #intro</span><i class="bow" aria-hidden="true"></i><a href="/about/">About me</a></div>
+<section class="gallery" aria-label={site.quick}>
+ {site.links.map(([icon,label,href])=>(
+  <a class="clouds" href={href}>
+   <span class="symbol" aria-hidden="true">{icon}</span>
+   {label}
+   <span class="accent" aria-hidden="true">✦</span>
+  </a>
+ ))}
+</section>
+<FavoritesTicker/>
+<div class="strip mist"><a href="/interests/">♡ #interests</a><a href="/projects/">♡ Projects</a></div>

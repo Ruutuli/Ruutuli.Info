@@ -1,6 +1,10 @@
 ---
 import type {Link} from '../content/socials'
-interface Props extends Link {}
-const {url,label}=Astro.props
+interface Props extends Link {mine?:boolean}
+const {url,label,symbol='♡',note,mine}=Astro.props
 ---
-{url?<a class="link" href={url}><slot/>{label}</a>:<span>{label}</span>}
+{url?<a class="destination" href={url} rel={mine?'me':undefined}>
+ <span aria-hidden="true">{symbol}</span>
+ <strong>{label}{note&&<small>{note}</small>}</strong>
+ <i aria-hidden="true">↗</i>
+</a>:<span>{label}</span>}

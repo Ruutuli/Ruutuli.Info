@@ -1,0 +1,14 @@
+---
+const destination='/about/#before-you-follow'
+---
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"/>
+ <title>Before you follow | Ruutuli</title>
+ <meta name="robots" content="noindex"/>
+ <link rel="canonical" href={new URL('/about/',Astro.site)}/>
+ <meta http-equiv="refresh" content={'0;url='+destination}/>
+</head>
+<body><a href={destination}>Before you follow</a></body>
+</html>

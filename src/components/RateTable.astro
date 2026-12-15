@@ -1,0 +1,14 @@
+---
+import {formatPrice,type Rates} from '../content/art'
+interface Props {data:Rates}
+const {caption,columns,rows}=Astro.props.data
+---
+<table class:list={{wide:columns.length>3}}>
+ <caption>{caption}</caption>
+ <thead><tr>{columns.map(label=><th scope="col">{label}</th>)}</tr></thead>
+ <tbody>{rows.map(([label,...values])=>
+  <tr><th scope="row">{label}</th>{values.map((value,i)=>
+   <td><span aria-hidden="true">{columns[i+1]}</span>{formatPrice(value)}</td>
+  )}</tr>
+ )}</tbody>
+</table>

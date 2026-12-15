@@ -1,0 +1,114 @@
+---
+import {commissions,categories,categoryNotes,services,type Category,type Service} from '../content/art'
+import {galleries,galleriesForCategory,illustrationCompare,type GalleryKey} from '../content/gallery'
+import Availability from './Availability.astro'
+import ArtworkGallery from './ArtworkGallery.astro'
+import AngledArtworkGallery from './AngledArtworkGallery.astro'
+import ServiceListing from './ServiceListing.astro'
+import ProfileList from './ProfileList.astro'
+import {Paintbrush,Heart,Sparkles,Monitor,Sticker,MessagesSquare} from '@lucide/astro'
+import '../styles/stationery.css'
+import '../styles/commissions.css'
+const icons={illustrations:Paintbrush,designs:Heart,specialty:Sparkles,vtuber:Monitor,emotes:Sticker,discord:MessagesSquare}
+const keys=Object.keys(categories) as Category[]
+
+type Block=
+ |{kind:'compare'}
+ |{kind:'gallery',key:GalleryKey}
+ |{kind:'service',item:Service}
+
+function blocksFor(category:Category):Block[]{
+ const list=services.filter(item=>item.category===category)
+ const used=new Set<GalleryKey>()
+ const blocks:Block[]=[]
+ const pushGallery=(key:GalleryKey)=>{
+  if(used.has(key)||!galleries[key]?.items.length)return
+  used.add(key)
+  blocks.push({kind:'gallery',key})
+ }
+ if(category==='illustrations'){
+  blocks.push({kind:'compare'})
+  pushGallery('illustrations')
+  const illustrations=list.find(item=>item.id==='illustrations')
+  if(illustrations)blocks.push({kind:'service',item:illustrations})
+  pushGallery('portraits')
+  pushGallery('chibis')
+  pushGallery('bits')
+  const chibibits=list.find(item=>item.id==='chibibits')
+  if(chibibits)blocks.push({kind:'service',item:chibibits})
+  pushGallery('squibbles')
+  const squibbles=list.find(item=>item.id==='squibbles')
+  if(squibbles)blocks.push({kind:'service',item:squibbles})
+  for(const item of list){
+   if(item.id==='illustrations'||item.id==='chibibits'||item.id==='squibbles')continue
+   if(item.gallery)pushGallery(item.gallery)
+   blocks.push({kind:'service',item})
+  }
+  return blocks
+ }
+ for(const item of list){
+  if(item.gallery)pushGallery(item.gallery)
+  blocks.push({kind:'service',item})
+ }
+ for(const [key] of galleriesForCategory(category))pushGallery(key)
+ return blocks
+}
+---
+<div class="commissions stationery" id="commissions">
+ <div class="studio clouds">
+  <h2 class="sticker">{commissions.title}</h2>
+  <p>{commissions.intro[0]}</p>
+  <a class="request" href={commissions.form}>Commission Me!</a>
+ </div>
+ <div class="catalog-nav">
+  <a href="#artwork">Gallery</a><a href="#availability">Availability</a><a href="#prices">Pricing</a><a href={commissions.form}>Request form</a><a href="#information">Commission info</a><a href="/terms/">Terms of Service</a>
+ </div>
+ <ArtworkGallery/>
+ <Availability/>
+ <section id="prices">
+  <h2>Services & prices</h2>
+  <p>Starting prices in USD. Open a listing for options and add-ons.</p>
+  <div class="catalog-nav">{keys.map(key=><a href={'#category-'+key}>{categories[key]}</a>)}</div>
+  {keys.map(key=>{
+   const Icon=icons[key]
+   return <section class="service-group" id={'category-'+key}>
+    <h2><Icon aria-hidden="true"/>{categories[key]}</h2>
+    {categoryNotes[key]&&<p>{categoryNotes[key]}</p>}
+    {blocksFor(key).map(block=>{
+     if(block.kind==='compare')return (
+      <AngledArtworkGallery
+       items={illustrationCompare}
+       variant="comparison"
+       hoverEffect="lift"
+       label="Examples"
+       galleryId="gallery-illustration-types"
+      />
+     )
+     if(block.kind==='gallery'){
+      const group=galleries[block.key]
+      return (
+       <AngledArtworkGallery
+        items={group.items}
+        variant="showcase"
+        hoverEffect={key==='vtuber'?'lift':'expand'}
+        showNavigation={group.items.length>4}
+        label="Examples"
+        galleryId={'gallery-'+block.key}
+       />
+      )
+     }
+     return <ServiceListing item={block.item}/>
+    })}
+    {key==='discord'&&<p><a href="/projects/">My personal projects & communities</a> show the kind of work I do. They aren’t for sale or examples of what a basic bot package includes.</p>}
+    <a class="back" href="#prices">Service index ↑</a>
+   </section>
+  })}
+ </section>
+ <section id="information">
+  <h2>Commission information</h2>
+  {commissions.intro.slice(1).map(text=><p>{text}</p>)}
+  <ProfileList items={commissions.info}/>
+  <p>Full commission terms, usage rights, revisions and refunds are in the <a href="/terms/">Terms of Service</a>.</p>
+  <div class="catalog-nav"><a class="request" href={commissions.form}>Request a commission</a><a href="/terms/">Terms of Service</a><a href="#commissions">Back to top ↑</a></div>
+ </section>
+</div>

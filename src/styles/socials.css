@@ -1,0 +1,36 @@
+.directory.stationery{padding-block:2px 6px}
+.directory .heading{margin:11px 0 7px}
+.directory .heading:after{border-top:3px dotted var(--blush)}
+.destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.destination{
+ --tone:var(--pink-tab);--text:var(--berry);
+ display:flex;align-items:center;gap:10px;padding:10px 14px;
+ color:var(--text);background:linear-gradient(115deg,color-mix(in srgb,var(--tone) 48%,var(--white)),var(--white));
+ border:1px solid var(--tone);border-radius:20px;
+ box-shadow:0 3px var(--tone);font-size:clamp(15px,3cqi,18px)
+}
+.destination span{flex:none;display:grid;place-items:center;background:var(--tone);border-radius:50%;width:36px;height:36px;font-size:21px}
+.destination i{margin-left:auto;font-style:normal}
+.destination small{display:block;font-weight:600;color:var(--ink)}
+.destination:last-child:nth-child(odd){grid-column:1/-1}
+#socials .destination:first-child,#cosplay-resources .destination:nth-child(2){--tone:var(--sky);--text:var(--ocean)}
+#socials .destination:nth-child(2),#cosplay-resources .destination:last-child{--tone:var(--mint);--text:var(--teal)}
+#socials .destination:nth-child(3),#shops-lists .destination{--tone:var(--lilac);--text:var(--plum)}
+#socials .destination:last-child{--tone:var(--blue);--text:var(--ocean)}
+#my-websites .destination:last-child{--tone:var(--lilac);--text:var(--plum)}
+.destination:is(:hover,:focus-visible){text-decoration:none;background:var(--tone)}
+@media(prefers-reduced-motion:no-preference){
+ .destination,.destination span{transition:transform .18s}
+ .destination:hover{transform:translateY(-2px)}
+ .destination:hover span{transform:rotate(-10deg) scale(1.12)}
+}
+@media(max-height:760px){
+ .destinations{gap:7px}
+ .destination{padding-block:6px}
+}
+@container(max-width:490px){
+ .destination{gap:6px;padding:9px 7px;border-radius:15px}
+ .destination span{width:24px;height:24px;font-size:16px}
+ #cosplay-resources .destinations{grid-template-columns:1fr}
+}
+@container(max-width:330px){.destinations{grid-template-columns:1fr}}

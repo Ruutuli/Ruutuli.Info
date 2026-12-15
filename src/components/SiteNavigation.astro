@@ -1,5 +1,9 @@
 ---
 import {pages} from '../config/navigation'
+
+const icons=['⌂','♙','♡','∞','▤','✎','✧']
 ---
-<nav aria-label="Main">{pages.slice(0,7).map(([slug,name])=>
-<a href={slug?'/'+slug+'/':'/'} aria-current={Astro.url.pathname.split('/')[1]===slug?'page':undefined}>{name}</a>)}</nav>
+<nav aria-label="Main">{pages.map(([slug,name],i)=>{
+ const Icon=icons[i]
+ return <a href={slug?'/'+slug+'/':'/'} aria-current={Astro.url.pathname.split('/')[1]===slug?'page':undefined}><span aria-hidden="true">{Icon}</span>{name}</a>
+})}</nav>

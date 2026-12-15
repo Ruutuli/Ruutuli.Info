@@ -1,44 +1,36 @@
 ---
 import SiteShell from '../layouts/SiteShell.astro'
-import ProfileCard from '../components/ProfileCard.astro'
-import DecorativePanel from '../components/DecorativePanel.astro'
-import InterestTag from '../components/InterestTag.astro'
+import HomePosts from '../components/HomePosts.astro'
+import About from '../components/About.astro'
+import Interests from '../components/Interests.astro'
+import Socials from '../components/Socials.astro'
 import ProjectCard from '../components/ProjectCard.astro'
-import SocialLink from '../components/SocialLink.astro'
-import SocialLinkGroup from '../components/SocialLinkGroup.astro'
-import InfoList from '../components/InfoList.astro'
+import DecorativePanel from '../components/DecorativePanel.astro'
+import Commissions from '../components/Commissions.astro'
+import Roleplay from '../components/Roleplay.astro'
 import {pages} from '../config/navigation'
 import {site} from '../config/site'
-import {profile} from '../content/profile'
-import {interests} from '../content/interests'
 import {projects} from '../content/projects'
-import {socials} from '../content/socials'
-import {art} from '../content/art'
-import {boundaries} from '../content/boundaries'
-import {credits} from '../content/credits'
+
 export function getStaticPaths(){
- return pages.map(([slug,name,description])=>({params:{slug:slug||undefined},props:{name,description}}))
+ return pages.map(([slug,,description,name])=>({params:{slug:slug||undefined},props:{name,description}}))
 }
+
 const slug=Astro.params.slug
 const home=!slug
-const lists={art,boundaries,credits}
 ---
 <SiteShell {...Astro.props}>
-<div class:list={{columns:home||slug==='about'}}>
-{(home||slug==='about')&&<ProfileCard/>}
-<div>
-{home&&<>
-<DecorativePanel title={site.welcome}><p>{profile.intro}</p></DecorativePanel>
-<DecorativePanel title={site.quick}><div class="row">
-{site.links.map(([icon,label,url])=><SocialLink {label} {url}><b aria-hidden="true">{icon}</b></SocialLink>)}
-</div></DecorativePanel>
-</>}
-{slug==='about'&&<DecorativePanel title="About me"><p>{profile.about}</p></DecorativePanel>}
-{(slug==='interests'||slug==='about')&&<DecorativePanel title="Creative interests"><ul class="row">{profile.hobbies.map(i=><InterestTag>{i}</InterestTag>)}</ul></DecorativePanel>}
-{(home||slug==='interests')&&<DecorativePanel title={site.interests}><ul class="row">{interests.map(i=><InterestTag>{i}</InterestTag>)}</ul></DecorativePanel>}
-{slug==='links'&&socials.map(group=><SocialLinkGroup {...group}/>)}
-{slug&&Object.entries(lists).map(([key,items])=>slug===key&&<InfoList {items}/>)}
-</div>
-</div>
-{(home||slug==='projects')&&<DecorativePanel title={site.projects}><div class="projects">{projects.map(project=><ProjectCard {project}/>)}</div></DecorativePanel>}
+{home&&<HomePosts/>}
+{slug==='about'&&<About/>}
+{slug==='interests'&&<Interests/>}
+{slug==='links'&&<Socials/>}
+{slug==='art'&&<Commissions/>}
+{slug==='roleplay'&&<Roleplay/>}
+{(home||slug==='projects')&&(
+ <DecorativePanel title={home?site.projects:'Projects & communities'}>
+  <div class:list={['projects',{previews:home}]}>
+   {projects.map(project=><ProjectCard {project} compact={home}/>)}
+  </div>
+ </DecorativePanel>
+)}
 </SiteShell>

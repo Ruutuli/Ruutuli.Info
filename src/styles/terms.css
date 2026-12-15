@@ -1,0 +1,47 @@
+.terms{font-size:clamp(14px,2.55cqi,16px)}
+.terms .updated{
+ display:inline-block;margin:8px 0 0;padding:4px 12px;border-radius:16px;
+ background:var(--white);color:var(--wine);font-weight:800;font-size:.88em;
+ border:2px solid var(--blush)
+}
+.terms .toc{
+ display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+ margin:4px 0 18px;padding:0;list-style:none
+}
+.terms .toc a{
+ padding:6px 11px;border-radius:16px;background:var(--pink);color:var(--wine);
+ font-weight:800;font-size:.88em
+}
+.terms .toc li:nth-child(even) a{background:var(--blue);color:var(--ocean,#31587a)}
+.terms .toc li:nth-child(3n) a{background:var(--lilac,#e7d8ff);color:var(--plum,#634083)}
+.terms .toc li:nth-child(4n) a{background:var(--mint,#bdece1);color:var(--teal,#235c5a)}
+.terms .clause{
+ display:block;margin:18px 0;padding:14px 16px 12px;scroll-margin-top:12px;
+ background:var(--white);border:2px dotted var(--blush);border-radius:18px
+}
+.terms .clause:nth-of-type(4n+2){border-color:color-mix(in srgb,var(--sky,#cae8fa),var(--ocean,#31587a) 18%);background:color-mix(in srgb,var(--sky,#cae8fa) 28%,var(--white))}
+.terms .clause:nth-of-type(4n+3){border-color:color-mix(in srgb,var(--lilac,#e7d8ff),var(--plum,#634083) 18%)}
+.terms .clause:nth-of-type(4n){border-color:color-mix(in srgb,var(--mint,#bdece1),var(--teal,#235c5a) 18%)}
+.terms .clause .heading{display:flex;width:100%;margin:0 0 10px}
+.terms .group{min-width:0}
+.terms h3{
+ margin:14px 0 6px;font:800 1em/1.3 var(--display);color:var(--berry,#873356)
+}
+.terms .group:first-of-type h3{margin-top:4px}
+.terms .clause:nth-of-type(4n+2) h3{color:var(--ocean,#31587a)}
+.terms .clause:nth-of-type(4n+3) h3{color:var(--plum,#634083)}
+.terms .clause:nth-of-type(4n) h3{color:var(--teal,#235c5a)}
+.terms ol{
+ margin:0;padding:0 0 0 1.7em;font-variant-numeric:tabular-nums
+}
+.terms li{
+ padding:7px 0;line-height:1.5;
+ border-top:1px dashed var(--blush)
+}
+.terms li:first-child{border-top:0;padding-top:2px}
+.terms li::marker{font-weight:800;color:var(--wine)}
+.terms .close{
+ margin-top:8px;padding:12px 14px;border-radius:16px;
+ background:linear-gradient(130deg,var(--pink),var(--soft));
+ border:var(--line);text-align:center;font-weight:700
+}

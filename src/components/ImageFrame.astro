@@ -1,5 +1,5 @@
 ---
-import DecorativeImage from './DecorativeImage.astro'
 interface Props {src?:string,alt:string}
+const {src,alt}=Astro.props
 ---
-<div class="photo"><DecorativeImage {...Astro.props} eager><div class="cake" aria-hidden="true"><span>๑</span>• ᴗ •</div></DecorativeImage></div>
+<div class="photo">{src?<img {src} {alt}/>:<span aria-hidden="true">R</span>}</div>

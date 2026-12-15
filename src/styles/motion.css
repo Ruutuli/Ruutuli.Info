@@ -1,0 +1,36 @@
+header a .logo{width:1.75em;height:auto}
+footer .logo{height:2em;width:auto}
+header a:hover{text-decoration:none}
+nav a:focus-visible{outline-color:var(--ink);outline-offset:-3px}
+nav a[aria-current]:focus-visible{outline-color:var(--white)}
+.gallery a:focus-visible,.previews article:focus-within{background:var(--soft)}
+.strip a:is(:hover,:focus-visible),footer a:is(:hover,:focus-visible){color:var(--wine)}
+
+@keyframes maki-bounce{
+ 0%,100%{transform:none}
+ 35%{transform:translateY(-5px) rotate(-12deg)}
+ 68%{transform:translateY(1px) rotate(7deg)}
+}
+@keyframes twinkle{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.35) rotate(15deg);color:var(--rose)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .maki img{animation:maki-bounce .68s ease-out .12s}
+ .gallery .accent{animation:twinkle .65s ease-in-out .3s}
+ .gallery a:nth-child(2) .accent{animation-delay:.48s}
+ .gallery a:nth-child(3) .accent{animation-delay:.66s}
+ header .logo,.maki img,nav span,.gallery .symbol,.thumb span,.photo,.bow{
+   transition:transform .34s cubic-bezier(.22,1.55,.52,1)
+ }
+ nav a,.previews article,.gallery a{transition:transform .2s,box-shadow .2s}
+ header a:is(:hover,:focus-visible) .logo{transform:rotate(30deg) scale(1.08)}
+ header:has(a:is(:hover,:focus-visible)) .bow{transform:rotate(-12deg)}
+ .maki:hover img{transform:rotate(-14deg) scale(1.07)}
+ .portrait:hover .photo{transform:rotate(2deg) scale(.98)}
+ nav a:is(:hover,:focus-visible) span,.gallery a:is(:hover,:focus-visible) .symbol,
+ .previews article:is(:hover,:focus-within) .thumb span{transform:rotate(-10deg) scale(1.16)}
+ .gallery a:focus-visible,.previews article:focus-within{transform:translateY(-2px)}
+ footer:has(a:is(:hover,:focus-visible)) .logo{animation:maki-bounce .52s ease-out}
+ nav a:active,.gallery a:active{transform:scale(.97)}
+}

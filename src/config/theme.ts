@@ -1,4 +1,5 @@
 export const theme = {
- portrait:'', banner:'', chibi:'', corner:'', section:'', narutomaki:'',
- background:'', cursor:'', stamp:'', blinkie:'', button:''
+  photo: '/assets/profile/ruu-photo.webp',
+  portrait: '/assets/profile/portrait.png',
+  chibi: '/assets/decorations/maki.png',
 }

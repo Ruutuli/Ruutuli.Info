@@ -1,0 +1,60 @@
+---
+import {favorites} from '../content/interests'
+import {pastimes,stories,fandoms,genres} from '../content/pastimes'
+import {Palette,Scissors,CodeXml,Leaf,Activity,Map,Ticket,House,Shirt,Gamepad2,Headphones,BookHeart} from '@lucide/astro'
+
+import SectionHeading from './SectionHeading.astro'
+import '../styles/stationery.css'
+import '../styles/profile.css'
+const icons=[Palette,Scissors,CodeXml,Leaf,Activity,Map,Ticket,House,Shirt]
+const nature=favorites.find(group=>group.id==='nature')
+const media=favorites.filter(group=>group.id!=='nature')
+---
+<div class="stationery notebook">
+ <div class="paper-note clouds">
+  <h2 class="sticker">Things I love</h2>
+  {nature&&<ul class="nature" id="nature">{nature.items.map(item=><li>{item}</li>)}</ul>}
+ </div>
+ <div class="jump">{media.map(({id})=><a href={'#'+id}>{id==='tv'?'TV':id}</a>)}<a href="#hobbies">Hobbies</a><a href="#stories">Stories & music</a></div>
+ <section class="fandoms">
+  <SectionHeading>My main fandoms</SectionHeading>
+  <ul>{fandoms.map(item=><li>{item}</li>)}</ul>
+ </section>
+ <SectionHeading>On my shelf</SectionHeading>
+ {media.map(({id,title,items})=>
+  <section class="collection" id={id}>
+   <h3>{title}<span>{items.length}</span></h3>
+   <ul>{items.map(item=><li>{item}</li>)}</ul>
+  </section>
+ )}
+ <section id="hobbies">
+  <SectionHeading>Hobbies, travel & personal style</SectionHeading>
+  <div class="pastimes">
+   {pastimes.map(([label,body],i)=>{
+    const Icon=icons[i]??Leaf
+    return <div class="entry"><h3><Icon aria-hidden="true"/>{label}</h3><p>{body}</p></div>
+   })}
+  </div>
+ </section>
+ <section id="stories">
+  <SectionHeading>Games, stories & music</SectionHeading>
+  <div class="entry"><h3><Gamepad2 aria-hidden="true"/>Game genres</h3>
+   <ul class="genres">{genres.map(genre=><li>{genre}</li>)}</ul>
+  </div>
+  {stories.map(([label,body,link],i)=><div class="entry">
+   <h3>{i===0?<BookHeart aria-hidden="true"/>:<Headphones aria-hidden="true"/>}{label}</h3>
+   <p>{body}</p>
+   {link&&<iframe
+    class="spotify-embed"
+    title={link.label}
+    src={`https://open.spotify.com/embed/playlist/${link.url.split('/playlist/')[1]?.split('?')[0]}?utm_source=generator`}
+    width="100%"
+    height="352"
+    allowfullscreen
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy"
+   ></iframe>}
+  </div>)}
+ </section>
+ <div class="jump"><a href="#main">Back up ↑</a></div>
+</div>

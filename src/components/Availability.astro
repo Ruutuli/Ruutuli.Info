@@ -1,0 +1,15 @@
+---
+import {services,statuses} from '../content/art'
+---
+<section id="availability">
+ <h2>Availability</h2>
+ <dl class="status-list">
+ {Object.entries(statuses).map(([key,label])=>{
+  const matches=services.filter(s=>s.status===key)
+  return matches.length>0&&<div>
+   <dt><span class={'state '+key}>{label}</span></dt>
+   <dd>{matches.map(service=><a href={'#'+service.id}>{service.title}</a>)}</dd>
+  </div>
+ })}
+ </dl>
+</section>

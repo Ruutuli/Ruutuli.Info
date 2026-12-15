@@ -1,9 +1,11 @@
 ---
-import type {Link} from '../content/socials'
-import {emptyLinks} from '../content/socials'
+import {emptyLinks,type Link} from '../content/socials'
 import SocialLink from './SocialLink.astro'
-import DecorativePanel from './DecorativePanel.astro'
 interface Props {title:string,links:Link[]}
 const {title,links}=Astro.props
+const mine=title==='Socials'||title==='My websites'
 ---
-<DecorativePanel title={title}><div class="row">{links.length?links.map(link=><SocialLink {...link}/>):emptyLinks}</div></DecorativePanel>
+<section id={title.toLowerCase().replace(/[^a-z]+/g,'-')}>
+ <h2 class="heading">{title}</h2>
+ <div class="destinations">{links.length?links.map(link=><SocialLink {...link} {mine}/>):emptyLinks}</div>
+</section>

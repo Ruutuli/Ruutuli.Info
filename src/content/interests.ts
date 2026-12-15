@@ -1,1 +1,109 @@
-export const interests = ['Final Fantasy VII','Naruto','Pokémon','The Legend of Zelda','Shaman King','InuYasha']
+export const favorites = [
+  {id:"nature",title:"Nature I Love",items:["Tigers","Dogs","Frogs","Mushrooms","The ocean","Sunfish"]},
+  {
+    "id": "anime",
+    "title": "Anime & Manga I Like",
+    "items": [
+      "Inuyasha",
+      "Shaman King",
+      "Naruto",
+      "Land of the Lustrous (Houseki no Kuni)",
+      "Made in Abyss",
+      "The Promised Neverland",
+      "Infinite Ryvius",
+      "Delicious in Dungeon",
+      "Berserk",
+      "Attack on Titan",
+      "Deadman Wonderland",
+      "Devilman Crybaby",
+      "Toradora",
+      "Death Note",
+      "The Apothecary Diaries",
+      "Puella Magi Madoka Magica",
+      "Oshi no Ko",
+      "Howl’s Moving Castle",
+      "Spirited Away",
+      "Princess Mononoke",
+      "D.Gray-Man",
+      "Tengoku Daimakyou (Heavenly Delusion)",
+      "Ōoku: The Inner Chambers",
+      "From the New World (Shinsekai Yori)"
+    ]
+  },
+  {
+    "id": "games",
+    "title": "Video Games I Like",
+    "items": [
+      "The Legend of Zelda series",
+      "Pokémon series",
+      "Nier series (Automata, Replicant, Re[in]carnation, etc.)",
+      "Drakengard series (1, 2, 3)",
+      "Final Fantasy VII",
+      "Final Fantasy VII Remake",
+      "Crisis Core: Final Fantasy VII",
+      "Final Fantasy VII Remake INTERGRADE",
+      "Kingdom Hearts 1",
+      "Kingdom Hearts 2",
+      "Harvest Moon series",
+      "Stardew Valley",
+      "Sons of the Forest",
+      "Minecraft",
+      "Iconoclasts",
+      "I Was a Teenage Exocolonist",
+      "Dragon Quest Builders 1 and 2",
+      "Slime Rancher 2"
+    ]
+  },
+  {
+    "id": "tv",
+    "title": "TV Shows I Like",
+    "items": [
+      "House of the Dragon",
+      "Criminal Minds",
+      "The Great",
+      "The Handmaid's Tale",
+      "The 100",
+      "Game of Thrones",
+      "The Last of Us",
+      "House",
+      "Yellowjackets",
+      "Hannibal",
+      "Chernobyl",
+      "The Good Place",
+      "American Horror Story (Season 1 & 3)",
+      "The Vampire Diaries",
+      "The Originals",
+      "New Amsterdam",
+      "The Resident",
+      "Saving Hope"
+    ]
+  },
+  {
+    "id": "movies",
+    "title": "Movies I Love",
+    "items": [
+      "Pirates of the Caribbean",
+      "Maze Runner (all)",
+      "Mickey 17",
+      "Alita: Battle Angel",
+      "Treasure Planet",
+      "Atlantis: The Lost Empire",
+      "Peter Pan (Animated)",
+      "The Little Mermaid (Animated + Live-Action)",
+      "Hereditary",
+      "Iron Man 1 and 2",
+      "All Thor Movies",
+      "Maleficent",
+      "Sonic the Hedgehog 1 and 2",
+      "Cruella",
+      "Detective Pikachu",
+      "The Super Mario Bros. Movie",
+      "The Spy Who Dumped Me",
+      "Mean Girls",
+      "Legally Blonde",
+      "Miss Congeniality",
+      "The Princess Diaries"
+    ]
+  }
+]
+

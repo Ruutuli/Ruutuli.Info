@@ -1,0 +1,14 @@
+---
+interface Props {items:string[][]}
+const {items}=Astro.props
+---
+<dl class="profile-list">
+ {items.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
+</dl>
+<style>
+ dl{margin:0}
+ dl div{padding:9px 0}
+ dl div+div{border-top:1px dashed var(--blush)}
+ dt{font-weight:800;color:var(--wine)}
+ dd{margin:2px 0 0}
+</style>

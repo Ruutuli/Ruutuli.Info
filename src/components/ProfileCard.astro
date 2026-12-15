@@ -1,13 +1,27 @@
 ---
-import {profile} from '../content/profile'
 import {assets} from '../config/assets'
-import ImageFrame from './ImageFrame.astro'
-import DecorativeImage from './DecorativeImage.astro'
+import {profile} from '../content/profile'
+import SiteNavigation from './SiteNavigation.astro'
+import DecorativeDivider from './DecorativeDivider.astro'
 ---
 <aside>
-<ImageFrame src={assets.portrait} alt="Ruutuli"/>
-<h2>{profile.name}</h2>
-<strong>{profile.details}</strong>
-<p>{profile.roles}</p>
-<DecorativeImage src={assets.chibi}/>
+ <div class="portrait">
+  <div class="photo">
+   {assets.portrait||assets.photo?(
+    <img src={assets.portrait||assets.photo} data-photo={assets.photo} alt="Ruutuli" width="200" height="200"/>
+   ):<span aria-hidden="true">R</span>}
+   <script is:inline>
+    const portrait=document.currentScript.previousElementSibling
+    if(portrait?.dataset?.photo&&Math.random()<0.5)portrait.src=portrait.dataset.photo
+   </script>
+  </div>
+  <span class="sprig" aria-hidden="true">✿<small>✿</small></span>
+ </div>
+ <div class="bio">
+  <h2>♡ {profile.name}</h2>
+  <p>◇ {profile.details}</p>
+  <p>✧ {profile.roles}</p>
+ </div>
+ <DecorativeDivider/>
+ <SiteNavigation/>
 </aside>

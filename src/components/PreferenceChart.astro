@@ -1,0 +1,31 @@
+---
+import {labels,type Chart} from '../content/roleplay'
+interface Props {chart:Chart}
+const {chart}=Astro.props
+---
+<table>
+ <caption>{chart.title}</caption>
+ <thead class="sr"><tr><th scope="col">{chart.kind==='permission'?'Permission':'Preference'}</th><th scope="col">Details</th></tr></thead>
+ <tbody>
+  {chart.rows.map(([status,text])=><tr>
+   <th scope="row"><span class={labels[status][1]}><b aria-hidden="true">{labels[status][0]}</b> {status}</span></th>
+   <td>{text}</td>
+  </tr>)}
+ </tbody>
+</table>
+<style>
+ table{width:100%;border-spacing:0;font-size:.95em;margin:14px auto;text-align:left}
+ caption{text-align:left;font-weight:800;padding-bottom:5px;color:var(--wine)}
+ th,td{vertical-align:top;padding:8px 6px;border-bottom:1px dashed var(--blush)}
+ th{width:9em}
+ span{display:inline-block;padding:3px 9px;font-size:.92em;border-radius:15px}
+ .berry{color:var(--berry);background:var(--pink-tab)}
+ .mint{color:var(--teal);background:var(--mint)}
+ .sky{color:var(--ocean);background:var(--sky)}
+ .lilac{color:var(--plum);background:var(--lilac)}
+ @container(max-width:430px){
+  th,td{display:block;width:100%}
+  th{border:0;padding-bottom:0}
+  td{padding-top:4px}
+ }
+</style>

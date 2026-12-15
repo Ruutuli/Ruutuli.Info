@@ -1,0 +1,10 @@
+---
+import {socials,handle} from '../content/socials'
+import SocialLinkGroup from './SocialLinkGroup.astro'
+import '../styles/stationery.css'
+import '../styles/socials.css'
+---
+<div class="stationery directory">
+ <h2 class="sticker">{handle}</h2>
+ {socials.map(group=><SocialLinkGroup {...group}/>)}
+</div>

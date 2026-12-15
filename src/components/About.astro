@@ -1,0 +1,41 @@
+---
+import {boundaries} from '../content/boundaries'
+import {profile} from '../content/profile'
+import InfoList from './InfoList.astro'
+import SectionHeading from './SectionHeading.astro'
+import '../styles/stationery.css'
+import '../styles/profile.css'
+---
+<div class="stationery notebook">
+ <div class="paper-note clouds" id="bio">
+  <h2 class="sticker">{profile.greeting}</h2>
+  <p>{profile.introduction}</p>
+ </div>
+ <div id="personality">
+  {profile.about.map(text=><p>{text}</p>)}
+  <p id="contact">{profile.communication}</p>
+ </div>
+ <dl class="facts">{profile.facts.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+ <section id="fur-babies">
+  <SectionHeading>Fur babies</SectionHeading>
+  <ul class="pets">
+   {profile.pets.map(pet=>(
+    <li>
+     <figure>
+      <img src={pet.photo} alt={`${pet.name}, my ${pet.kind.toLowerCase()}`} width="320" height="320" loading="lazy" decoding="async"/>
+      <figcaption>
+       <strong>{pet.name}</strong>
+       <span>{pet.kind}</span>
+      </figcaption>
+     </figure>
+    </li>
+   ))}
+  </ul>
+ </section>
+ <section id="values">
+  <SectionHeading>My values</SectionHeading>
+  {profile.values.map(text=><p>{text}</p>)}
+ </section>
+ <InfoList items={boundaries}/>
+ <div class="jump"><a href="/interests/">My interests</a><a href="/links/#cosplay-resources">Cosplay shops & wishlist</a></div>
+</div>

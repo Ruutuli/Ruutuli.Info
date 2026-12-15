@@ -1,12 +1,32 @@
 ---
+import {BookOpen,Users,PawPrint,Trees,Bot,Star} from '@lucide/astro'
 import type {Project} from '../content/projects'
-import {resolveImage} from '../config/assets'
-import DecorativeImage from './DecorativeImage.astro'
 import StatusLabel from './StatusLabel.astro'
-interface Props {project:Project}
-const {id,title,description,url,status,thumbnail}=Astro.props.project
+interface Props {project:Project,compact?:boolean}
+const {project,compact}=Astro.props
+const {id,title,description,url,status,discord}=project
+const icons:Record<string,typeof Star>={ruupedia:BookOpen,octhology:Users,pokimono:PawPrint,roots:Trees,ninji:Bot}
+const Icon=icons[id]??Star
 ---
 <article id={id}>
-<div class="thumb"><DecorativeImage src={resolveImage(thumbnail)}><span aria-hidden="true">{title[0]}</span></DecorativeImage></div>
-<div><h3>{url?<a href={url}>{title} ↗</a>:title} {status&&<StatusLabel>{status}</StatusLabel>}</h3>{description}</div>
+ <div class="thumb clouds"><span aria-hidden="true"><Icon stroke-width={1.8}/></span></div>
+ <div>
+  <h3>{compact?<a href={url||discord||'/projects/#'+id}>{title}</a>:title}</h3>
+  {!compact&&<>
+   <p>{description}</p>
+   <div class="dest">
+    {url&&<a href={url} aria-label={'Visit '+title}>{id==='ninji'?'Dashboard':'Website'} ↗</a>}
+    {discord&&<a href={discord} aria-label={title+' Discord'}>Discord ↗</a>}
+    {status&&<StatusLabel>{status}</StatusLabel>}
+   </div>
+  </>}
+ </div>
 </article>
+<style>
+ .thumb span{width:100%;height:100%;color:var(--wine)}
+ .thumb :global(svg){width:clamp(20px,3.6dvh,34px);height:auto;max-height:85%;filter:drop-shadow(0 2px var(--white))}
+ article:nth-child(even) .thumb span{color:var(--ocean)}
+ @media(max-width:980px){.thumb :global(svg){width:20px}}
+ .dest{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+ .dest a{color:var(--wine);text-decoration:underline;font-size:.9em;padding:6px 0}
+</style>
