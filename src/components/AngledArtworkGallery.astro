@@ -1,34 +1,48 @@
 ---
-import {exampleLabel,formatExamplePrice,type Example} from '../content/gallery'
+import {exampleLabel,type Example} from '../content/gallery'
+import {formatPrice,startingPrice,type Service} from '../content/art'
 interface Props {
+ service:Service
  items:Example[]
  variant?:'showcase'|'comparison'
  hoverEffect?:'lift'|'expand'
- showPrices?:boolean
  showLabels?:boolean
  showNavigation?:boolean
  label?:string
  galleryId?:string
- panelWidth?:number
- panelHeight?:number
 }
 const {
  items,
+ service,
  variant='showcase',
  hoverEffect=variant==='comparison'?'lift':'expand',
- showPrices=true,
  showLabels=true,
  showNavigation=false,
  label,
  galleryId,
- panelWidth,
- panelHeight
 }=Astro.props
 const id=galleryId||`angled-${variant}-${items[0]?.id||'gallery'}`
-const comparison=variant==='comparison'
+function examplePrice(work:Example){
+ const table=service.tables?.[0]
+ if(table && service.id==='model-art'){
+  const price=table.rows.find(row=>row[0]===work.commissionType)?.[1]
+  if(price!==undefined)return 'From '+formatPrice(price)
+ }
+ if(table && service.id==='illustrations'){
+  const row=table.rows.find(row=>row[0]===work.commissionType)
+  const column=table.columns.indexOf(work.rendering==='Full color'?'Full color':'Flats')
+  if(row && column>0)return formatPrice(row[column])
+ }
+ if(table && service.id==='rigging'){
+  const column=table.columns.indexOf(work.rendering?.split(' ')[0]||'')
+  const amounts=table.rows.map(row=>row[column]).filter(value=>typeof value==='number')
+  if(amounts.length)return 'From '+formatPrice(Math.min(...amounts))
+ }
+ return 'From '+startingPrice(service)
+}
 ---
 {items.length>0&&(
-<section class:list={['angled-gallery',variant,`hover-${hoverEffect}`]} id={id} style={`--panel-w:${panelWidth||(comparison?210:128)}px;--panel-h:${panelHeight||(comparison?300:260)}px`} aria-label={label||'Artwork examples'}>
+<section class:list={['angled-gallery',variant,`hover-${hoverEffect}`]} id={id} aria-label={label||service.title+' examples'}>
  {label&&<h3 class="angled-heading">{label}</h3>}
  <div class="angled-shell">
   {showNavigation&&<button type="button" class="angled-nav prev" aria-label="Previous artworks" data-dir="-1">‹</button>}
@@ -38,7 +52,6 @@ const comparison=variant==='comparison'
     const fx=work.focalPoint?.x??50
     const fy=work.focalPoint?.y??35
     const zoom=work.zoom??1.2
-    const price=showPrices?formatExamplePrice(work):undefined
     const name=showLabels?exampleLabel(work.title||work.commissionType||'Artwork',work.rendering):undefined
     return (
      <button
@@ -50,16 +63,16 @@ const comparison=variant==='comparison'
       data-src={work.src}
       data-preview={preview}
       data-alt={work.alt}
-      data-caption={work.caption||work.alt}
+      data-caption={work.caption||work.alt} data-price={examplePrice(work)}
       data-format={work.format||'image'}
       data-youtube={work.youtubeId||''}
-      aria-label={`View ${name||work.alt}${price?`, ${price}`:''}`}
+      aria-label={`View ${name||work.alt}`}
      >
       <span class="angled-silhouette" aria-hidden="true">
        <span class="angled-border">
         <span class="angled-mask">
          <img
-          src={preview}
+          src={work.format==='gif'?work.src:preview}
           alt=""
           loading="lazy"
           decoding="async"
@@ -72,10 +85,9 @@ const comparison=variant==='comparison'
        <span class="angled-spark"></span>
        <span class="angled-view">{work.format==='youtube'?'Watch showcase':'View full artwork'}</span>
       </span>
-      {(name||price)&&(
+      {name&&(
        <span class="angled-caption">
         {name&&<span class="angled-type">{name}</span>}
-        {price&&<span class="angled-price">{price}</span>}
        </span>
       )}
       {work.format==='youtube'&&<span class="angled-badge" aria-hidden="true">▶</span>}
@@ -86,10 +98,5 @@ const comparison=variant==='comparison'
   </div>
   {showNavigation&&<button type="button" class="angled-nav next" aria-label="Next artworks" data-dir="1">›</button>}
  </div>
- {showNavigation&&(
-  <div class="angled-dots" aria-hidden="true">
-   {items.map((_,i)=><span class:list={[{on:i===0}]}></span>)}
-  </div>
- )}
 </section>
 )}

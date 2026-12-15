@@ -1,22 +1,32 @@
 ---
 import {commissions,statuses,startingPrice,categoryForms,type Service} from '../content/art'
 import {galleries} from '../content/gallery'
+import AngledArtworkGallery from './AngledArtworkGallery.astro'
 import RateTable from './RateTable.astro'
 interface Props {item:Service}
 const {item}=Astro.props
+const examples=Object.entries(galleries).filter(([,group])=>group.service===item.id)
 const price=startingPrice(item)
 const form=item.form||categoryForms[item.category]||`${commissions.form}?service=${encodeURIComponent(item.id)}`
-const hasDetails=item.description||item.tables?.length||item.notes?.length||item.includes||item.excludes||item.turnaround
+const hasDetails=item.tables?.length||item.notes?.length||item.includes||item.excludes||item.turnaround
 ---
-<div class="listing" id={item.id}>
+<div class="service-entry" id={item.id}>
+ {examples.map(([key,group])=><AngledArtworkGallery
+  items={group.items} service={item}
+  galleryId={'gallery-'+key}
+  showLabels={item.id==='illustrations'||item.id==='rigging'}
+  showNavigation={group.items.length>1}
+  hoverEffect={item.id==='rigging'?'lift':'expand'}
+ />)}
+ <div class="listing">
  <div class="service-line">
   <h3>{item.title}</h3>
   <span class={'state '+item.status}>{statuses[item.status]}</span>
   <strong>{price.startsWith('$')&&!price.endsWith('+')?'From ':''}{price}</strong>
  </div>
+ {item.description&&<p>{item.description}</p>}
  {hasDetails&&<details>
   <summary>{item.tables?.length?'Pricing & details':'Service details'}</summary>
-  {item.description&&<p>{item.description}</p>}
   {item.tables?.map(data=><RateTable {data}/>)}
   {item.includes&&<p><b>What’s included</b> · {item.includes}</p>}
   {item.excludes&&<p><b>Priced separately</b> · {item.excludes}</p>}
@@ -24,8 +34,7 @@ const hasDetails=item.description||item.tables?.length||item.notes?.length||item
   {item.notes?.map(note=><p>{note}</p>)}
  </details>}
  <div class="service-links">
-  {item.gallery&&galleries[item.gallery].items.length>0&&<a href={'#gallery-'+item.gallery}>View examples</a>}
-  {item.id==='illustrations'&&<a href="#gallery-illustration-types">Compare types</a>}
   {item.status!=='closed'&&<a href={form} aria-label={'Inquire about '+item.title}>{item.status==='inquire'?'Inquire':'Request a quote'}</a>}
  </div>
+</div>
 </div>

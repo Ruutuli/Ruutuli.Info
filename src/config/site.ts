@@ -11,7 +11,7 @@ export const site = {
  interests: 'Featured interests',
  projects: 'Featured projects',
  links: [
-  ['✎', 'Art & Commissions', '/art/'],
+  ['✎', 'Commissions', '/art/'],
   ['♡', 'Cosplay', websites.cosplay],
   ['☆', 'Original characters', websites.oc],
  ],

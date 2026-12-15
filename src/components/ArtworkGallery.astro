@@ -1,24 +1,9 @@
----
-import {galleries,type GalleryKey} from '../content/gallery'
-const overviewKeys:GalleryKey[]=['illustrations','portraits','chibis','squibbles','bits','designs','refs','vtuber','emotes']
-const links=overviewKeys.filter(key=>galleries[key].items.length>0)
----
-<section id="artwork" class="art-overview">
- <h2>Art gallery</h2>
- <p class="art-overview-lead">Browse angled previews beside each service below, or jump straight to a set of examples.</p>
- <div class="art-overview-nav catalog-nav">
-  {links.map(key=><a href={'#gallery-'+key}>{galleries[key].title}</a>)}
-  <a href="#gallery-illustration-types">Illustration types</a>
- </div>
-</section>
-
 <dialog class="art-view" aria-label="Artwork viewer">
- <form method="dialog"><button aria-label="Close artwork">×</button></form>
+ <form method="dialog"><button type="button" id="play-gif" hidden>Stop GIF</button><button aria-label="Close artwork">×</button></form>
  <div class="art-stage">
   <img alt="" hidden/>
   <iframe title="VTuber showcase video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
  </div>
- <button type="button" id="play-gif" hidden>Play GIF</button>
  <p class="art-caption" hidden></p>
  <div class="art-controls">
   <button type="button" aria-label="Previous artwork">←</button>
@@ -61,7 +46,6 @@ function show(index:number){
  const panel=group[current]
  const format=panel.dataset.format||'image'
  const full=panel.dataset.src||''
- const preview=panel.dataset.preview||full
  const alt=panel.dataset.alt||''
  const text=panel.dataset.caption||alt
  clearMedia()
@@ -74,12 +58,14 @@ function show(index:number){
   image.alt=alt
   if(format==='gif'){
    play.hidden=false
-   play.textContent='Play GIF'
-   image.src=preview
-  }else image.src=full
+   play.textContent='Stop GIF'
+  }
+  image.src=full
  }
  caption.hidden=!text
- caption.textContent=text
+ caption.textContent=[text,panel.dataset.price].filter(Boolean).join(' · ')
+ viewer.classList.toggle('emote-view',!!panel.closest('#category-emotes'))
+ counter.parentElement!.hidden=group.length===1
  counter.textContent=`${current+1} / ${group.length}`
 }
 
@@ -95,7 +81,7 @@ function open(panel:Panel){
 play.onclick=()=>{
  const panel=group[current]
  if(!panel||panel.dataset.format!=='gif')return
- const playing=image.src===panel.dataset.src
+ const playing=image.getAttribute('src')===panel.dataset.src
  image.src=playing?(panel.dataset.preview||panel.dataset.src!):panel.dataset.src!
  play.textContent=playing?'Play GIF':'Stop GIF'
 }
@@ -129,11 +115,21 @@ viewer.addEventListener('close',()=>{
 document.querySelectorAll('.angled-gallery').forEach(gallery=>{
  const track=gallery.querySelector<HTMLElement>('.angled-track')
  if(!track)return
- gallery.querySelectorAll<HTMLButtonElement>('.angled-nav').forEach(button=>{
-  button.addEventListener('click',()=>{
-   const dir=Number(button.dataset.dir||1)
-   track.scrollBy({left:dir*Math.min(track.clientWidth*0.72,280),behavior:'smooth'})
-  })
- })
+ const prev=gallery.querySelector<HTMLButtonElement>('.prev')
+ const next=gallery.querySelector<HTMLButtonElement>('.next')
+ if(!prev||!next)return
+ const update=()=>{
+  prev.hidden=track.scrollLeft<=1
+  next.hidden=track.scrollLeft+track.clientWidth>=track.scrollWidth-1
+ }
+ const move=(dir:number)=>{
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  track.scrollBy({left:dir*Math.max(145,track.clientWidth*.78),behavior:reduced?'instant':'smooth'})
+ }
+ prev.onclick=()=>move(-1)
+ next.onclick=()=>move(1)
+ track.addEventListener('scroll',update,{passive:true})
+ new ResizeObserver(update).observe(track)
+ update()
 })
 </script>

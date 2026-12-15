@@ -1,22 +1,17 @@
-import type {GalleryKey} from './gallery'
 
 export const commissions={
- title:'Art, Commissions & Services',
+ title:'Commissions',
  email:'ruutulian@gmail.com',
  form:'/commission/',
  requestTitle:'Commission request',
  requestIntro:'Choose a category and fill out the form. It’ll open a draft in your email app for you to review and send. I’ll reply if I can take your commission.',
- intro:[
-  'I draw characters and emotes, make Live2D models and take on small Discord projects.',
-  'Check what’s open and read through the prices and commission info before you send a request.'
- ],
+ intro:'I draw characters and emotes, make Live2D models and take on small Discord projects.',
  info:[
   ['Pricing','Prices are in USD and start at the amounts listed unless I’ve noted otherwise. I’ll quote you after I’ve looked over the details and any extras.'],
   ['Availability','I can’t take every request. It depends on my schedule, how much work is involved and whether I’m interested in the project.'],
   ['Timing','Turnaround times are estimates. Larger projects and a longer queue can add time.'],
   ['Art requests','Please include references, poses, expressions, outfits and the style you have in mind.'],
   ['Technical requests','Describe your files or server, what you’d like it to do and how you’ll use it. Please keep passwords, bot tokens and API keys private.'],
-  ['Terms','By requesting a commission you agree to the Terms of Service covering payment through VGen, revisions, refunds, delivery and usage rights.']
  ]
 }
 export const statuses={
@@ -24,14 +19,14 @@ export const statuses={
 } as const
 type Status=keyof typeof statuses
 export const categories={
- illustrations:'Illustration',designs:'Character design',specialty:'Specialty art',
+ illustrations:'Illustration',designs:'Character design',
  vtuber:'VTuber services',emotes:'Emotes',discord:'Discord services'
 }
 export type Category=keyof typeof categories
 export const categoryForms:Partial<Record<Category,string>>={}
 export const categoryNotes:Partial<Record<Category,string>>={
  designs:'Chibi refs are for existing designs. Mini OC refs and full character design are separate services.',
- vtuber:'Model art, PSD organization, cutting and rigging are separate services unless your quote explicitly combines them.',
+ vtuber:'Model art, PSD cleanup and rigging are separate services unless your quote explicitly combines them.',
  emotes:'Chibi-style emotes for Twitch, Discord, YouTube and other compatible platforms.',
  discord:'I’m taking small Discord jobs. Tell me what you want changed on your server or what your bot needs to do so I can give you a price.'
 }
@@ -61,7 +56,6 @@ export interface Service{
  excludes?:string
  turnaround?:string
  notes?:string[]
- gallery?:GalleryKey
  form?:string
 }
 export function startingPrice(item:Service){
@@ -72,7 +66,7 @@ export function startingPrice(item:Service){
 // Review proposed new prices, statuses and inclusions here. Bot minimum is confirmed.
 // Unspecified statuses use Inquire. Never apply an additional markup.
 export const services:Service[]=[
- {id:'illustrations',gallery:'illustrations',title:'Illustrations',category:'illustrations',status:'selective',
+ {id:'illustrations',title:'Illustrations',category:'illustrations',status:'selective',
   description:'I draw OCs, fandom characters and other character-focused pieces, from loose sketches to full renders. Complex requests may need an individual quote.',
   tables:[rates('Illustration prices',[
    ['Chibi',20,30,50,90],['Headshot',25,40,65,105],['Bust',40,55,90,150],['Full body',50,75,120,200]
@@ -82,23 +76,21 @@ export const services:Service[]=[
   turnaround:'About one month, depending on my queue and design complexity.',
   tables:[rates('Base designs',[['Full body',250],['Chibi',100]]),
    rates('Design variations',[['Additional outfit',{percent:50}],['Alternate hairstyle',{percent:30}]],['Add-on','Per variation'])]},
- {id:'full-reference',gallery:'vtref',title:'Full body reference sheet',category:'designs',status:'closed',base:300},
- {id:'chibi-reference',title:'Chibi reference sheet',category:'designs',status:'inquire',base:120,gallery:'refs'},
- {id:'mini-reference',title:'Mini OC reference',category:'designs',status:'open',base:15,gallery:'designs'},
- {id:'chibibits',title:'Chibibits',category:'illustrations',status:'open',base:25,gallery:'bits',
+ {id:'chibi-reference',title:'Chibi reference sheet',category:'designs',status:'inquire',base:120},
+ {id:'mini-reference',title:'Mini OC reference',category:'designs',status:'open',base:15},
+ {id:'chibibits',title:'Chibibits',category:'illustrations',status:'open',base:25,
   description:'Tiny chibis! I simplify the outfit and keep the little details that make your OC look like them.'},
- {id:'squibbles',title:'Squibbles',category:'illustrations',status:'selective',base:190,gallery:'squibbles'},
- {id:'needs',title:'Needs',category:'specialty',status:'inquire',base:15},
- {id:'scuffies',title:'VTuber Scuffies',category:'specialty',status:'open',gallery:'vtuber',
+ {id:'squibbles',title:'Squibbles',category:'illustrations',status:'selective',base:190},
+ {id:'scuffies',title:'VTuber Scuffies',category:'vtuber',status:'open',
   description:'VTuber models that look like I drew them in crayon. The scribbles are intentional! Complex requests may need a custom quote.',
-  tables:[rates('Scuffies',[['Model art',35],['Model art and basic rigging',75]])]},
- {id:'model-art',title:'VTuber model art',category:'vtuber',status:'very',gallery:'vtuber',
+  tables:[rates('Scuffies',[['Model art only',75],['Model art and basic rigging',200]])]},
+ {id:'model-art',title:'VTuber model art',category:'vtuber',status:'very',
   description:'Custom character artwork prepared for Live2D. Complex designs, extra parts or unusual requirements may need a custom quote. Rigging is separate.',
   tables:[rates('Model prices',[['Chibi',440],['Half body',625],['Full body',750]]),
    rates('Model add-ons',[['Prop',125],['Extra outfit',375],['Extra hairstyle',125],['Alternative arm',65],['Expression',{low:25,high:65}]],['Add-on','Price each'])]},
- {id:'rigging',title:'VTuber rigging',category:'vtuber',status:'selective',gallery:'vtuber',
+ {id:'rigging',title:'VTuber rigging',category:'vtuber',status:'selective',
   description:'Live2D rigging for prepared model art. Choose a tier based on the movement, tracking, expressions and physics you want.',
-  notes:['Final pricing depends on the model and features. Substantial PSD cleanup, cutting, reconstruction and new artwork require a separate quote.'],
+  notes:['Final pricing depends on the model and features. PSD cleanup and new artwork require a separate quote.'],
   tables:[rates('Rigging tiers',[['Half body',1000,1625],['Full body',1250,1875],['Chibi full body',625,1250]],['Type','Simple','Complex']),
    rates('Features by tier',[
    ['Body augment','No','Yes'],['Body lean (Y)','No','Yes'],['Body XYZ','Yes','Yes'],
@@ -120,21 +112,13 @@ export const services:Service[]=[
    ['251+ layers','Custom quote']
   ],['Layer count','Price'])],
   includes:'Consistent layer and folder names, logical hierarchy, left and right labels, grouping for facial features, hair, body, clothes and accessories, line art above matching base colors, clipping mask checks and duplicate layer review.',
-  excludes:'Full cutting, major edits, missing or hidden parts, redesigns, additional expressions or outfits and rigging. Ask for a separate quote.',
+  excludes:'Major edits, missing or hidden parts, redesigns, additional expressions or outfits and rigging. Ask for a separate quote.',
   notes:['I keep the original PSD separate, preserve the model’s appearance and keep required rigging parts independent. I review potentially important layers before removal.',
-  'Please provide the original layered PSD, permission to edit it, your workflow, naming requirements and known issues. Final layer count after review sets the tier.']},
- {id:'complex-psd',title:'Complex PSD preparation',category:'vtuber',status:'inquire',base:{from:175},description:'For unusually messy files, reconstructions, or 251+ layers. Send the layered file for a review before I quote.'},
- {id:'cutting',title:'VTuber model cutting',category:'vtuber',status:'open',
-  description:'I separate existing artwork into parts that can move independently in Live2D. Cutting is priced separately from organization.',
-  tables:[rates('Model cutting',[['Chibi',100],['Half body',200],['Full body',300],['Additional outfit',{from:100}],['Additional hairstyle',{from:50}]])],
-  includes:'Depending on the quote, separation of eyes, mouth, other facial features, hair, body, clothing and accessories, line art and base color cleanup, layer organization and minor reconstruction.',
-  notes:['You must own the artwork or have the original artist’s permission to modify it. I’ll review the source before quoting. Flattened files, missing art, redraws, detailed clothing, unusual anatomy and extra outfits can increase the price.',
-  'Some illustrations can’t be converted into a fully functional model. Rigging must be purchased separately.']},
- {id:'complex-cutting',title:'Complex model cutting',category:'vtuber',status:'inquire',description:'I’ll need to review the source artwork before estimating reconstruction and separation work.'},
- {id:'static',title:'Static emotes',category:'emotes',status:'very',gallery:'emotes',
+  'Please provide the original layered PSD, permission to edit it, your workflow, naming requirements and known issues. I’ll review complex files and quote individually for 251+ layers.']},
+ {id:'static',title:'Static emotes',category:'emotes',status:'very',
   description:'Transparent PNG files.',turnaround:'About one month, depending on my queue.',
   tables:[rates('Static emotes',[['1',25],['3',70],['6',140]],['Quantity','Bundle price'])]},
- {id:'animated',title:'Animated emotes',category:'emotes',status:'very',gallery:'emotes',
+ {id:'animated',title:'Animated emotes',category:'emotes',status:'very',
   description:'GIF or WebM files depending on the intended use.',turnaround:'About two months, depending on my queue.',
   tables:[rates('Animated emotes',[['1',50],['3',140],['6',275]],['Quantity','Bundle price'])]},
  {id:'consultation',title:'Server consultation',category:'discord',status:'inquire',base:25,
