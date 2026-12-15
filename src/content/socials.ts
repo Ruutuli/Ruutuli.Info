@@ -1,15 +1,15 @@
 import {websites} from '../config/site'
 export const handle='@ruutuli'
-export type Link = {label:string, url?:string,symbol?:string,note?:string}
+export type Link = {label:string, url?:string,symbol?:string,note?:string,profile?:boolean}
 export const socials:{title:string, links:Link[]}[] = [
  {title:'Socials', links:[
   {label:'Discord',symbol:'✦',note:'My personal & gaming server',url:'https://discord.gg/HVHWhCNEqn'},
-  {label:'Bluesky',symbol:'☁',url:'https://bsky.app/profile/ruutuli.bsky.social'},
-  {label:'X (Twitter)',symbol:'𝕏',url:'https://twitter.com/Ruutuli'},
-  {label:'Twitch',symbol:'✧',url:'https://www.twitch.tv/ruutuli'},
-  {label:'Instagram',symbol:'◎',url:'https://www.instagram.com/ruutuli'},
-  {label:'Tumblr',symbol:'t',url:'https://www.tumblr.com/ruutuli'},
-  {label:'VGen',symbol:'✎',note:'Commissions',url:'https://vgen.co/ruutuli'}
+  {profile:true,label:'Bluesky',symbol:'☁',url:'https://bsky.app/profile/ruutuli.bsky.social'},
+  {profile:true,label:'X (Twitter)',symbol:'𝕏',url:'https://twitter.com/Ruutuli'},
+  {profile:true,label:'Twitch',symbol:'✧',url:'https://www.twitch.tv/ruutuli'},
+  {profile:true,label:'Instagram',symbol:'◎',url:'https://www.instagram.com/ruutuli'},
+  {profile:true,label:'Tumblr',symbol:'t',url:'https://www.tumblr.com/ruutuli'},
+  {profile:true,label:'VGen',symbol:'✎',note:'Commissions',url:'https://vgen.co/ruutuli'}
  ]},
  {title:'My websites',links:[
   {label:'ruutuli.com',note:'Cosplay',symbol:'✧',url:websites.cosplay},

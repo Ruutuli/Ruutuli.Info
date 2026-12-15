@@ -17,18 +17,26 @@ import '../styles/motion.css'
 interface Props {name:string,description:string}
 const {name,description}=Astro.props
 const home=Astro.url.pathname==='/'
-const title=home?name:`${name} | ${site.title}`
+const searchTitles:Record<string,string>={
+ '/about/':'About Ruutuli',
+ '/art/':'Art, Emote & VTuber Commissions | Ruutuli',
+ '/commission/':'Request a Commission | Ruutuli',
+ '/terms/':'Commission Terms | Ruutuli',
+ '/links/':'Socials & Links | Ruutuli',
+ '/projects/':'Original Characters & Discord Communities | Ruutuli',
+}
+const title=searchTitles[Astro.url.pathname]??(home?name:`${name} | ${site.owner}`)
 const canonical=new URL(Astro.url.pathname,Astro.site)
 const logo=assets.chibi?new URL(assets.chibi,Astro.site).href:undefined
 const root=Astro.site!.href
 const sameAs=[
- ...socials.flatMap(group=>group.links.map(link=>link.url).filter((url):url is string=>Boolean(url))),
+ ...socials.flatMap(group=>group.links.flatMap(link=>link.profile&&link.url?[link.url]:[])),
 ]
 const schema={
  '@context':'https://schema.org',
  '@graph':[
   {'@type':'WebSite','@id':root+'#site',url:root,name:site.title,description:home?description:undefined,author:{'@id':root+'#ruu'},inLanguage:'en'},
-  {'@type':'Person','@id':root+'#ruu',name:site.owner,alternateName:['Ruu','Ruutuli'],url:root+'about/',sameAs},
+  {'@type':'Person','@id':root+'#ruu',name:site.owner,alternateName:'Ruu',url:root+'about/',sameAs},
   {'@type':Astro.url.pathname==='/about/'?'AboutPage':'WebPage',url:canonical.href,name:title,description,inLanguage:'en',isPartOf:{'@id':root+'#site'},about:{'@id':root+'#ruu'}}
  ]
 }
@@ -43,7 +51,7 @@ const schema={
 <meta name="author" content={site.owner}/>
 <meta name="theme-color" content="#FCCBCB"/>
 <link rel="canonical" href={canonical}/>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href={assets.chibi} type="image/png" sizes="500x500"/>
 {assets.chibi&&<link rel="apple-touch-icon" href={assets.chibi}/>}
 <link rel="sitemap" href="/sitemap-index.xml" type="application/xml"/>
 <meta property="og:type" content="website"/>
@@ -57,11 +65,13 @@ const schema={
 <meta name="twitter:description" content={description}/>
 {logo&&<>
 <meta property="og:image" content={logo}/>
+<meta property="og:image:width" content="500"/>
+<meta property="og:image:height" content="500"/>
 <meta property="og:image:alt" content="Maki, Ruutuli's narutomaki mascot"/>
 <meta name="twitter:image" content={logo}/>
 <meta name="twitter:image:alt" content="Maki, Ruutuli's narutomaki mascot"/>
 </>}
-<script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replaceAll('<','\u003c')}></script>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replaceAll('<','\\u003c')}></script>
 </head>
 <body>
 <div class="paper">
