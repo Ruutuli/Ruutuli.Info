@@ -1,5 +1,5 @@
 ---
-import {intro,availability,quick,compatibility,topics,mature,characters,artwork,etiquette,communication,gettingStarted,legend,adultNotice} from '../content/roleplay'
+import {intro,availability,quick,compatibility,topics,mature,characters,artwork,etiquette,gettingStarted,legend,adultNotice} from '../content/roleplay'
 import {websites} from '../config/site'
 import PreferenceChart from './PreferenceChart.astro'
 import SectionHeading from './SectionHeading.astro'
@@ -8,8 +8,8 @@ import '../styles/stationery.css'
 import '../styles/profile.css'
 import '../styles/roleplay.css'
 const groups=[
- {title:'Writing & story preferences',items:[...topics,mature]},
- {title:'Permissions & boundaries',items:[characters,artwork,etiquette,communication]}
+ {title:'What I write',items:[...topics,mature]},
+ {title:'Permissions & limits',items:[characters,artwork,etiquette]}
 ]
 ---
 <div class="stationery notebook rp" id="rp">

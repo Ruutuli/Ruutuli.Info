@@ -1,10 +1,10 @@
 export const pastimes = [
  ['Creative gremlin','I draw, illustrate, design OCs and build worlds for them. I also write, roleplay and rig Live2D models.'],
  ['Cosplay & crafts','Sewing, styling wigs, making props and finding an excuse for another DIY craft project.'],
- ['Digital tinkering','I build websites, interfaces, Discord bots and little tools for automation, archiving and organizing information. I also love building communities.'],
+ ['Digital tinkering','I build websites, Discord bots and little tools that automate, archive or organize things. I also like building communities.'],
  ['Gremlin in the wild','Nature walks, wildlife, waterfalls, beach days and getting lost in a botanical garden.'],
  ['Staying active','Aerial silks, roller skating, swimming, hiking and fitness.'],
- ['Travel & exploration','I love planning international trips, exploring different cultures and visiting historical sites, museums and aquariums.'],
+ ['Travel & exploration','I love planning trips abroad, then spending them in museums, historical sites and aquariums.'],
  ['Out and about','Conventions, Renaissance fairs, karaoke, arcades and afternoons spent thrifting or trying new cafés and restaurants with friends.'],
  ['Domestic gremlin','Organizing and decorating my space, collecting game merch and finding cute things for the house.'],
  ['My style','I love alternative fashion, Japanese street style, Harajuku, retro games, the old internet, earthy colors and cyberpunk. Most days you’ll find me in an oversized graphic tee.']
