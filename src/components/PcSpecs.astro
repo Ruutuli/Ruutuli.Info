@@ -18,16 +18,9 @@ import '../styles/profile.css'
      <h3>{item.part}</h3>
      <strong>{item.name}</strong>
      <ul>{item.details.map(detail=><li>{detail}</li>)}</ul>
-     {item.note&&<small>{item.note}</small>}
     </div>
    ))}
   </div>
- </section>
- <section id="fix">
-  <SectionHeading>{pc.fix.title}</SectionHeading>
-  <p>{pc.fix.text}</p>
-  <dl class="pc-summary">{pc.fix.speeds.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-  {pc.fix.notes.map(text=><p>{text}</p>)}
  </section>
  <section id="copy">
   <SectionHeading>Copyable PC specs</SectionHeading>
