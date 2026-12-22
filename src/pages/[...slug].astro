@@ -8,6 +8,7 @@ import ProjectCard from '../components/ProjectCard.astro'
 import DecorativePanel from '../components/DecorativePanel.astro'
 import Commissions from '../components/Commissions.astro'
 import Roleplay from '../components/Roleplay.astro'
+import PcSpecs from '../components/PcSpecs.astro'
 import {pages} from '../config/navigation'
 import {site} from '../config/site'
 import {projects} from '../content/projects'
@@ -26,6 +27,7 @@ const home=!slug
 {slug==='links'&&<Socials/>}
 {slug==='art'&&<Commissions/>}
 {slug==='roleplay'&&<Roleplay/>}
+{slug==='pc'&&<PcSpecs/>}
 {(home||slug==='projects')&&(
  <DecorativePanel title={home?site.projects:'Projects & communities'}>
   <div class:list={['projects',{previews:home}]}>

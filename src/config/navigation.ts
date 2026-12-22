@@ -6,5 +6,6 @@ export const pages = [
  ['links','Socials','Here’s where I post my art and cosplay, where to find my OCs and how to join my gaming Discord.','Socials'],
  ['projects','Projects','My OC archive, Discord communities and other projects, including Ruupedia, OCthology and Ninji.','Personal Projects & Communities'],
  ['art','Commissions','See what I’m taking on and how much I charge for character art, emotes, VTuber models, Live2D rigging and Discord server setup.','Commissions'],
- ['roleplay','Roleplay','How I RP on Discord, what I like to write and when to ask before using my OCs in a scene or fan art.','Roleplay & OC Interactions']
+ ['roleplay','Roleplay','How I RP on Discord, what I like to write and when to ask before using my OCs in a scene or fan art.','Roleplay & OC Interactions'],
+ ['pc','My PC','The specs for NOVA, my custom-built desktop PC: Intel Core i7-9700K, GTX 1070 Ti, 32 GB DDR4 and 3 TB of storage.','NOVA | PC Specifications']
 ] as const
